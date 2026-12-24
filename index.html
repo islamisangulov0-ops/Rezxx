@@ -61,10 +61,8 @@ header{position:sticky;top:0;z-index:50;background:var(--hdr);border-bottom:1px 
 .pop{position:relative;transform-style:preserve-3d;animation:pop .5s ease both}
 @keyframes pop{from{opacity:0;transform:scale(.88) translateY(14px)}to{opacity:1;transform:none}}
 .frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid var(--line);
-  background:linear-gradient(135deg,#2a1457,#0b0718);box-shadow:0 24px 60px var(--glow);display:grid;place-items:center}
-.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
-.emo{font-size:84px;filter:drop-shadow(0 10px 24px var(--glow));position:relative;z-index:1}
-.frame.ok .emo{display:none}
+  background:linear-gradient(135deg,#2a1457,#0b0718);box-shadow:0 24px 60px var(--glow)}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .sh{position:absolute;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--accent-hi),#5b21b6);box-shadow:0 10px 24px var(--glow);animation:fl 5s ease-in-out infinite}
 .sh.s1{top:-16px;right:-12px;transform:translateZ(60px) rotate(14deg)}
 .sh.s2{bottom:-14px;left:-12px;width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--blue),#4c1d95);transform:translateZ(80px) rotate(-12deg);animation-delay:-2s}
@@ -96,11 +94,12 @@ h3.big{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(30px,9vw
 .filters button.on{background:linear-gradient(135deg,var(--accent),#7c3aed);border-color:transparent;color:#fff}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr)}}
-.c{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;display:flex;flex-direction:column}
+.c{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 14px 14px;display:flex;flex-direction:column;min-height:150px;overflow:hidden}
+.c:before{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 70%);pointer-events:none}
 .c[hidden]{display:none}
-.cm{height:96px;border-radius:14px;background:linear-gradient(135deg,#2a1457,#0b0718);display:grid;place-items:center;font-size:44px;position:relative;overflow:hidden}
-.cm em{position:absolute;top:8px;left:10px;font-style:normal;font-size:11px;font-weight:800;color:var(--accent-hi)}
-.c h4{font-size:14px;font-weight:800;margin:10px 0 2px;padding-right:34px;line-height:1.25}
+.no{font-family:Unbounded,sans-serif;font-weight:800;font-size:40px;line-height:1;margin-bottom:18px;
+  background:linear-gradient(135deg,var(--accent-hi),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.c h4{font-size:15px;font-weight:800;margin:auto 0 2px;padding-right:38px;line-height:1.25}
 .c .k{font-size:11px;color:var(--muted);font-weight:600}
 .plus{position:absolute;right:10px;bottom:10px;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#7c3aed);color:#fff;font-size:20px;line-height:1;display:grid;place-items:center;transition:transform .3s}
 .c.open .plus{transform:rotate(45deg)}
@@ -232,19 +231,19 @@ const PHOTOS={
 };
 
 const slides=[
- {w:"PLAYEROK ",tag:"Курс для новичков",title:"Курсы для новичков на Playerok",desc:"Начни зарабатывать на цифровых товарах: пошаговый курс от первых шагов до первых продаж.",label:"Для новичков",e:"🎓",img:PHOTOS.p1},
- {w:"СТАРТ ",tag:"Обучение",title:"Обучение с нуля",desc:"Понятные материалы, даже если ты никогда не работал на Playerok.",label:"Обучение с нуля",e:"💻",img:PHOTOS.p2},
- {w:"ЗАРАБОТОК ",tag:"Практика",title:"Курсы для реального заработка",desc:"Востребованные навыки и рабочие методы, чтобы начать продавать на Playerok.",label:"Заработок",e:"📈",img:PHOTOS.p3},
- {w:"МАГАЗИН ",tag:"Свой магазин",title:"Создай свой успешный магазин",desc:"Как открыть и развивать магазин на Playerok без лишних сложностей.",label:"Свой магазин",e:"🛍️",img:PHOTOS.p4}
+ {w:"PLAYEROK ",tag:"Курс для новичков",title:"Курсы для новичков на Playerok",desc:"Начни зарабатывать на цифровых товарах: пошаговый курс от первых шагов до первых продаж.",label:"Для новичков",img:PHOTOS.p1},
+ {w:"СТАРТ ",tag:"Обучение",title:"Обучение с нуля",desc:"Понятные материалы, даже если ты никогда не работал на Playerok.",label:"Обучение с нуля",img:PHOTOS.p2},
+ {w:"ЗАРАБОТОК ",tag:"Практика",title:"Курсы для реального заработка",desc:"Востребованные навыки и рабочие методы, чтобы начать продавать на Playerok.",label:"Заработок",img:PHOTOS.p3},
+ {w:"МАГАЗИН ",tag:"Свой магазин",title:"Создай свой успешный магазин",desc:"Как открыть и развивать магазин на Playerok без лишних сложностей.",label:"Свой магазин",img:PHOTOS.p4}
 ];
 const items=[
- {k:"m",n:"01",t:"Старт на Playerok",e:"🚀",d:"Регистрация, настройка профиля, знакомство с площадкой и её правилами."},
- {k:"m",n:"02",t:"Выбор ниши",e:"🎯",d:"Как искать, что продавать, и как оценить спрос и конкуренцию."},
- {k:"m",n:"03",t:"Оформление лотов",e:"🛍️",d:"Название, описание и цена так, чтобы лот замечали."},
- {k:"m",n:"04",t:"Продажи и общение",e:"💬",d:"Как отвечать покупателям, вести сделку и получать хорошие отзывы."},
- {k:"b",n:"B1",t:"Шаблоны описаний",e:"📝",d:"Готовые шаблоны, которые можно взять за основу и подстроить под себя."},
- {k:"b",n:"B2",t:"Чек-лист запуска",e:"✅",d:"Короткий список шагов, чтобы ничего не забыть перед первым лотом."},
- {k:"b",n:"B3",t:"Частые ошибки",e:"⚠️",d:"Разбор типичных ошибок новичков и как их избежать."}
+ {k:"m",n:"01",t:"Старт на Playerok",d:"Регистрация, настройка профиля, знакомство с площадкой и её правилами."},
+ {k:"m",n:"02",t:"Выбор ниши",d:"Как искать, что продавать, и как оценить спрос и конкуренцию."},
+ {k:"m",n:"03",t:"Оформление лотов",d:"Название, описание и цена так, чтобы лот замечали."},
+ {k:"m",n:"04",t:"Продажи и общение",d:"Как отвечать покупателям, вести сделку и получать хорошие отзывы."},
+ {k:"b",n:"B1",t:"Шаблоны описаний",d:"Готовые шаблоны, которые можно взять за основу и подстроить под себя."},
+ {k:"b",n:"B2",t:"Чек-лист запуска",d:"Короткий список шагов, чтобы ничего не забыть перед первым лотом."},
+ {k:"b",n:"B3",t:"Частые ошибки",d:"Разбор типичных ошибок новичков и как их избежать."}
 ];
 
 const $=s=>document.querySelector(s);
@@ -275,8 +274,7 @@ function show(i){
   $("#desc").textContent=s.desc;
   $("#label").textContent=s.label;
   $("#obj").innerHTML='<div class="pop"><div class="frame">'+
-    '<span class="emo">'+s.e+'</span>'+
-    (s.img?'<img src="'+s.img+'" alt="" decoding="async" onload="this.parentNode.classList.add(\'ok\')" onerror="this.remove()">':'')+
+    (s.img?'<img src="'+s.img+'" alt="" decoding="async" onerror="this.remove()">':'')+
     '</div><i class="sh s1"></i><i class="sh s2"></i></div>';
   restart($("#ibody"));
   [...dots.children].forEach((d,k)=>d.classList.toggle("on",k===idx));
@@ -313,7 +311,7 @@ const grid=$("#grid");
 items.forEach(it=>{
   const c=document.createElement("div");
   c.className="c";c.dataset.k=it.k;
-  c.innerHTML='<div class="cm"><em>'+it.n+'</em>'+it.e+'</div>'+
+  c.innerHTML='<div class="no">'+it.n+'</div>'+
     '<h4>'+it.t+'</h4><div class="k">'+(it.k==="m"?"Модуль":"Бонус")+'</div>'+
     '<div class="more"><div><p>'+it.d+'</p></div></div>'+
     '<button class="plus" aria-label="Открыть" aria-expanded="false">+</button>';
