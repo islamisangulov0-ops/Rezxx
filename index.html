@@ -24,7 +24,6 @@ html{scroll-behavior:smooth}
 body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-.u{font-family:Unbounded,Manrope,sans-serif}
 
 /* header */
 header{position:sticky;top:0;z-index:50;background:var(--hdr);border-bottom:1px solid var(--line)}
@@ -55,7 +54,7 @@ header{position:sticky;top:0;z-index:50;background:var(--hdr);border-bottom:1px 
 .pause{position:absolute;right:14px;bottom:72px;z-index:4;width:34px;height:34px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-size:13px;display:grid;place-items:center}
 
 /* 3D object */
-.scene{position:relative;z-index:2;perspective:900px;width:min(80vw,500px)}
+.scene{position:relative;z-index:2;perspective:900px;width:min(82vw,520px)}
 .sway{animation:sway 7s ease-in-out infinite;transform-style:preserve-3d}
 @keyframes sway{0%,100%{transform:translateY(0) rotateY(-7deg)}50%{transform:translateY(-10px) rotateY(7deg)}}
 #obj{transform-style:preserve-3d;transition:transform .18s ease-out}
@@ -77,7 +76,7 @@ header{position:sticky;top:0;z-index:50;background:var(--hdr);border-bottom:1px 
 .fade{animation:fd .45s ease both}
 @keyframes fd{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--accent-hi);padding:5px 11px;border:1px solid var(--line);border-radius:99px}
-.info h2{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(22px,6vw,30px);line-height:1.15;margin:12px 0 8px}
+.info h2{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(20px,5.5vw,28px);line-height:1.15;margin:12px 0 8px}
 .info p{color:var(--muted);font-size:14px}
 .buyrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
 .price{font-family:Unbounded,sans-serif;font-weight:800;font-size:24px}
@@ -223,19 +222,19 @@ footer p+p{margin-top:6px;opacity:.75}
 <script>
 const TG="https://t.me/Rezxx_x", MSG="Привет! Хочу купить курс по Playerok";
 
-/* ===== ФОТО: впиши сюда имена файлов (пустая строка = эмодзи) ===== */
+/* ===== ФОТО: имена файлов в репозитории ===== */
 const PHOTOS={
-  p1:"b27ec8a5-a0f0-46dc-b7d8-58e8c1c27c05.png",
-  p2:"ab6cb861-f71c-4244-a48a-53f5e78fd431.png",
-  p3:"",
-  p4:""
+  p1:"01_glavny_banner.png",
+  p2:"02_obuchenie_s_nulya.png",
+  p3:"03_realny_zarabotok.png",
+  p4:"04_svoi_magazin.png"
 };
 
 const slides=[
- {w:"PLAYEROK ",tag:"Курс для новичков",title:"Освой Playerok с нуля",desc:"Пошаговый курс, который поможет начать зарабатывать и развиваться на Playerok.",label:"Освой с нуля",e:"💻",img:PHOTOS.p1},
- {w:"СТАРТ ",tag:"Обучение",title:"Обучение с нуля",desc:"Все материалы собраны по порядку: от первых шагов до первых продаж.",label:"Обучение с нуля",e:"🎓",img:PHOTOS.p2},
- {w:"ПРОДАЖИ ",tag:"Практика",title:"Секреты продаж",desc:"Как оформлять лоты и общаться с покупателями, чтобы сделки закрывались.",label:"Секреты продаж",e:"🎮",img:PHOTOS.p3},
- {w:"БОНУСЫ ",tag:"В подарок",title:"3 бонуса к курсу",desc:"Шаблоны описаний, чек-лист запуска и разбор частых ошибок.",label:"Бонусы",e:"🎁",img:PHOTOS.p4}
+ {w:"PLAYEROK ",tag:"Курс для новичков",title:"Курсы для новичков на Playerok",desc:"Начни зарабатывать на цифровых товарах: пошаговый курс от первых шагов до первых продаж.",label:"Для новичков",e:"🎓",img:PHOTOS.p1},
+ {w:"СТАРТ ",tag:"Обучение",title:"Обучение с нуля",desc:"Понятные материалы, даже если ты никогда не работал на Playerok.",label:"Обучение с нуля",e:"💻",img:PHOTOS.p2},
+ {w:"ЗАРАБОТОК ",tag:"Практика",title:"Курсы для реального заработка",desc:"Востребованные навыки и рабочие методы, чтобы начать продавать на Playerok.",label:"Заработок",e:"📈",img:PHOTOS.p3},
+ {w:"МАГАЗИН ",tag:"Свой магазин",title:"Создай свой успешный магазин",desc:"Как открыть и развивать магазин на Playerok без лишних сложностей.",label:"Свой магазин",e:"🛍️",img:PHOTOS.p4}
 ];
 const items=[
  {k:"m",n:"01",t:"Старт на Playerok",e:"🚀",d:"Регистрация, настройка профиля, знакомство с площадкой и её правилами."},
