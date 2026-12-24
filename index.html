@@ -23,7 +23,7 @@ img{display:block;max-width:100%}
 .mono{font-family:"JetBrains Mono",monospace}
 #stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 body.nostars #stars{display:none}
-header,main,footer{position:relative;z-index:1}
+main,footer{position:relative;z-index:1}
 .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
 
 /* header */
@@ -55,18 +55,19 @@ h1,h2{font-weight:600;letter-spacing:-.02em;line-height:1.1}
 h2{font-size:clamp(26px,6.4vw,40px);margin:14px 0 12px}
 .lead{color:var(--muted);font-size:15px;max-width:560px}
 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
-.rv.in{opacity:1;transform:none}
+
+/* появление: прячем ТОЛЬКО если скрипт запустился (класс js) */
+html.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+html.js .rv.in{opacity:1;transform:none}
 
 /* hero */
 .hero{padding:44px 0 0;display:grid;gap:34px}
 @media(min-width:900px){.hero{grid-template-columns:1.05fr .95fr;align-items:center;gap:48px;padding-top:70px}}
-.pillrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.tagp{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.05em;padding:5px 10px;border-radius:99px;border:1px solid var(--line2);color:var(--accent);background:rgba(167,139,250,.08)}
 .hero h1{font-size:clamp(34px,9.5vw,60px);margin:18px 0 16px}
 .hero .lead{font-size:16px}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 16px}
 .fine{font-size:12.5px;color:var(--muted);max-width:480px}
+.tagp{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.05em;padding:5px 10px;border-radius:99px;border:1px solid var(--line2);color:var(--accent);background:rgba(167,139,250,.08)}
 
 .hcw{perspective:1000px}
 .hcf{animation:flt 6s ease-in-out infinite}
@@ -97,7 +98,7 @@ h2{font-size:clamp(26px,6.4vw,40px);margin:14px 0 12px}
 .stats{margin-top:54px;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:18px;background:rgba(13,15,32,.6);overflow:hidden}
 @media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
 .stat{padding:20px 18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-.stat b{display:block;font-size:26px;font-weight:600;letter-spacing:-.02em}
+.stat b{display:block;font-size:24px;font-weight:600;letter-spacing:-.02em}
 .stat span{font-size:12px;color:var(--muted)}
 .stats .stat:nth-child(2n){border-right:0}
 .stats .stat:nth-child(n+3){border-bottom:0}
@@ -115,7 +116,7 @@ h2{font-size:clamp(26px,6.4vw,40px);margin:14px 0 12px}
 .offer .btn{width:100%}
 
 /* catalog */
-.sh{display:flex;flex-direction:column;gap:14px}
+.shd{display:flex;flex-direction:column;gap:14px}
 .filters{display:flex;gap:8px;margin:24px 0 18px;overflow-x:auto;scrollbar-width:none}
 .filters::-webkit-scrollbar{display:none}
 .filters button{flex:none;height:36px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--panel);font-size:13px;color:var(--muted)}
@@ -150,9 +151,8 @@ h2{font-size:clamp(26px,6.4vw,40px);margin:14px 0 12px}
 .tr{margin-top:28px;max-width:520px;border:1px solid var(--line2);border-radius:22px;padding:24px 22px;background:radial-gradient(ellipse 70% 60% at 50% 0,rgba(124,58,237,.25),transparent 70%),var(--panel2);box-shadow:0 0 60px rgba(124,58,237,.18)}
 .tr .row{display:flex;justify-content:space-between;align-items:center}
 .tr h3{font-size:28px;font-weight:600;margin:12px 0 2px}
-.tr .sm{color:var(--muted);font-size:13px}
+.tr .sm2{color:var(--muted);font-size:13px}
 .price{font-size:44px;font-weight:600;letter-spacing:-.03em;margin:16px 0 4px}
-.price small{font-size:14px;color:var(--muted);font-weight:400;letter-spacing:0}
 .tr .ln{height:1px;background:var(--line);margin:18px 0}
 .tr ul{list-style:none;display:grid;gap:11px;margin-bottom:22px}
 .tr li{font-size:14px;padding-left:24px;position:relative}
@@ -191,7 +191,7 @@ footer .col{display:grid;gap:9px;align-content:start}
 footer h4{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--text);opacity:.7;margin-bottom:4px;font-weight:400}
 .fb{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted)}
 
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html.js .rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -218,7 +218,7 @@ footer h4{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing
   <div class="wrap">
     <div class="hero">
       <div class="rv">
-        <div class="pillrow"><span class="eyebrow">Курс для новичков · Playerok</span></div>
+        <span class="eyebrow">Курс для новичков · Playerok</span>
         <h1>Начни зарабатывать на Playerok <span class="grad">с нуля.</span></h1>
         <p class="lead">Пошаговый курс: от регистрации и выбора ниши до оформления лотов и общения с покупателями. Без воды и сложных терминов.</p>
         <div class="cta">
@@ -268,12 +268,12 @@ footer h4{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing
 
   <section id="program">
     <div class="wrap">
-      <div class="sh rv">
+      <div class="shd rv">
         <span class="eyebrow">Программа · 7 материалов</span>
         <h2>Что ты получишь</h2>
         <p class="lead">4 модуля по порядку — от первых шагов до первых сделок, и 3 бонуса, которые экономят время.</p>
       </div>
-      <div class="filters rv" id="filters">
+      <div class="filters" id="filters">
         <button class="on" data-f="all">Все<em>7</em></button>
         <button data-f="m">Модули<em>4</em></button>
         <button data-f="b">Бонусы<em>3</em></button>
@@ -306,7 +306,7 @@ footer h4{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing
       <div class="tr rv">
         <div class="row"><span class="eyebrow">Единственный тариф</span><span class="tagp">Полный курс</span></div>
         <h3>Курс по Playerok</h3>
-        <span class="sm">Для тех, кто начинает с нуля</span>
+        <span class="sm2">Для тех, кто начинает с нуля</span>
         <div class="price">4 000 ₽</div>
         <div class="ln"></div>
         <ul>
@@ -316,7 +316,7 @@ footer h4{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing
         </ul>
         <a class="btn w" data-tg href="https://t.me/Rezxx_x" target="_blank" rel="noopener">Купить в Telegram →</a>
       </div>
-      <p class="note rv">Способ оплаты согласуем в личных сообщениях.</p>
+      <p class="note">Способ оплаты согласуем в личных сообщениях.</p>
     </div>
   </section>
 
@@ -331,4 +331,5 @@ footer h4{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing
         </div>
         <div class="rv">
           <details><summary>Нужен ли опыт, чтобы начать?</summary><p>Нет. Курс сделан для новичков и начинается с самых первых шагов.</p></details>
-          <details><summary>Как я получу курс после оплаты?</summary><p>Ты пишешь мне в Telegram, мы договариваемся об оплате
+          <details><summary>Как я получу курс после оплаты?</summary><p>Ты пишешь мне в Telegram, мы договариваемся об оплате, и после неё я отправляю материалы.</p></details>
+          <details><summary>Как можно опла
