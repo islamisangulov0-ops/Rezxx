@@ -434,3 +434,92 @@ draw(this.getAttribute("data-f"));
 }
 }catch(e){}
  </script>
+<script>
+try{
+var CSS=".c3{max-width:1120px;margin:0 auto;padding:72px 20px}"
++".c3 .ey{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9aa0b8;margin-bottom:14px}"
++".c3 h2{font-size:clamp(28px,6vw,44px);line-height:1.1;margin:0 0 14px;color:#fff}"
++".c3 .sb{color:#9aa0b8;line-height:1.55;margin:0 0 24px;max-width:620px}"
++".c3 .fl{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}"
++".c3 .fl button{font:inherit;font-size:15px;color:#9aa0b8;background:#0d0f20;border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:10px 18px;cursor:pointer}"
++".c3 .fl button i{font-style:normal;font-size:12px;margin-left:6px;opacity:.7}"
++".c3 .fl button.on{color:#fff;background:#1d1a3d;border-color:rgba(167,139,250,.55)}"
++".c3 .gd{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}"
++"@media(min-width:640px){.c3 .gd{grid-template-columns:repeat(2,1fr)}}"
++"@media(min-width:980px){.c3 .gd{grid-template-columns:repeat(3,1fr)}}"
++".c3 .cr{border:1px solid rgba(255,255,255,.09);background:#0d0f20;border-radius:18px;overflow:hidden}"
++".c3 .cr img{width:100%;display:block;background:#121530}"
++".c3 .cr.m img{aspect-ratio:16/9;object-fit:cover}"
++".c3 .cr .bn{display:none;aspect-ratio:16/9;align-items:center;justify-content:center;font-size:56px;font-weight:800;color:#fff;background:linear-gradient(135deg,#6d4aff,#3b82f6)}"
++".c3 .cr.nf .bn{display:flex}"
++".c3 .cr .bd{padding:16px 18px 18px}"
++".c3 .cr .tg{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;color:#a78bfa;margin-bottom:8px}"
++".c3 .cr .tt{font-size:19px;font-weight:700;color:#fff;margin-bottom:6px}"
++".c3 .cr .tx{color:#9aa0b8;line-height:1.5;font-size:15px}";
+var st=document.createElement("style");st.textContent=CSS;document.head.appendChild(st);
+
+var C={
+b1:["bonus_shablony_opisaniy.png","bonus_shablony_opisaniy.jpg","bonus_shablony_opisaniy.webp"],
+b2:["bonus_chek_list_zapuska.png","bonus_chek_list_zapuska.jpg","bonus_chek_list_zapuska.webp"],
+b3:["bonus_chastye_oshibki.png","bonus_chastye_oshibki.jpg","bonus_chastye_oshibki.webp"]
+};
+window.rzf=function(im){
+var k=im.getAttribute("data-k"),n=+im.getAttribute("data-n")+1,a=C[k];
+if(a&&n<a.length){im.setAttribute("data-n",n);im.src=a[n]}
+else{im.style.display="none";im.parentNode.className+=" nf"}
+};
+
+var D=[
+{t:"m",n:"01",h:"Старт на Playerok",d:"Регистрация, настройка профиля и первые шаги на площадке.",i:"01_glavny_banner.png"},
+{t:"m",n:"02",h:"Выбор ниши",d:"Как понять, что покупают, и не лезть туда, где нет спроса.",i:"03_realny_zarabotok.png"},
+{t:"m",n:"03",h:"Оформление лотов",d:"Название, описание и фото, чтобы лот замечали.",i:"04_svoi_magazin.png"},
+{t:"m",n:"04",h:"Продажи и общение",d:"Как отвечать покупателям и доводить сделку до конца.",i:"02_obuchenie_s_nulya.png"},
+{t:"b",n:"B1",k:"b1",h:"Шаблоны описаний"},
+{t:"b",n:"B2",k:"b2",h:"Чек-лист запуска"},
+{t:"b",n:"B3",k:"b3",h:"Частые ошибки"}
+];
+
+var s=document.createElement("section");
+s.className="c3";
+s.innerHTML='<div class="ey">Программа · 7 материалов</div>'
++'<h2>Что ты получишь</h2>'
++'<p class="sb">4 модуля по порядку — от первых шагов до первых сделок, и 3 бонуса, которые экономят время.</p>'
++'<div class="fl"><button type="button" class="on" data-f="all">Все<i>7</i></button><button type="button" data-f="m">Модули<i>4</i></button><button type="button" data-f="b">Бонусы<i>3</i></button></div>'
++'<div class="gd" id="c3g"></div>';
+
+var old=null,g0=document.getElementById("cat2g");
+if(g0)old=g0.closest("section");
+if(old){
+if(old.id)s.id=old.id;
+old.parentNode.insertBefore(s,old);
+old.parentNode.removeChild(old);
+}else{
+var nx=document.getElementById("steps")||document.getElementById("faq")||document.querySelector("footer");
+if(nx&&nx.parentNode){nx.parentNode.insertBefore(s,nx)}else{document.body.appendChild(s)}
+}
+
+var g=document.getElementById("c3g");
+function draw(f){
+var h="";
+for(var i=0;i<D.length;i++){
+var c=D[i];
+if(f!=="all"&&c.t!==f)continue;
+if(c.t==="m"){
+h+='<div class="cr m"><img loading="lazy" alt="'+c.h+'" src="'+c.i+'"><div class="bd"><div class="tg">МОДУЛЬ '+c.n+'</div><div class="tt">'+c.h+'</div><div class="tx">'+c.d+'</div></div></div>';
+}else{
+h+='<div class="cr b"><img loading="lazy" alt="'+c.h+'" data-k="'+c.k+'" data-n="0" src="'+C[c.k][0]+'" onerror="rzf(this)"><div class="bn">'+c.n+'</div><div class="bd"><div class="tg">БОНУС '+c.n+'</div></div></div>';
+}
+}
+g.innerHTML=h;
+}
+draw("all");
+var bs=s.querySelectorAll(".fl button");
+for(var j=0;j<bs.length;j++){
+bs[j].onclick=function(){
+for(var q=0;q<bs.length;q++)bs[q].className="";
+this.className="on";
+draw(this.getAttribute("data-f"));
+};
+}
+}catch(e){}
+  </script>
