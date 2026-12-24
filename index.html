@@ -523,3 +523,55 @@ draw(this.getAttribute("data-f"));
 }
 }catch(e){}
   </script>
+<script>
+try{
+var C2={
+b1:["bonus_shablony_opisaniy.png","bonus_shablony_opisaniy.jpg","bonus_shablony_opisaniy.webp"],
+b2:["bonus_chek_list_zapuska.png","bonus_chek_list_zapuska.jpg","bonus_chek_list_zapuska.webp"],
+b3:["bonus_chastye_oshibki.png","bonus_chastye_oshibki.jpg","bonus_chastye_oshibki.webp"]
+};
+window.rzf=function(im){
+var k=im.getAttribute("data-k"),n=+im.getAttribute("data-n")+1,a=C2[k];
+if(a&&n<a.length){im.setAttribute("data-n",n);im.src=a[n]}
+else{im.style.display="none";im.parentNode.className+=" nf"}
+};
+
+var D2=[
+{t:"m",n:"01",h:"Старт на Playerok",d:"Регистрация, настройка профиля и первые шаги на площадке.",i:"01_glavny_banner.png"},
+{t:"m",n:"02",h:"Выбор ниши",d:"Как понять, что покупают, и не лезть туда, где нет спроса.",i:"03_realny_zarabotok.png"},
+{t:"m",n:"03",h:"Оформление лотов",d:"Название, описание и фото, чтобы лот замечали.",i:"04_svoi_magazin.png"},
+{t:"m",n:"04",h:"Продажи и общение",d:"Как отвечать покупателям и доводить сделку до конца.",i:"02_obuchenie_s_nulya.png"},
+{t:"b",n:"B1",k:"b1",h:"Шаблоны описаний",d:"Готовые заготовки текстов для твоих лотов."},
+{t:"b",n:"B2",k:"b2",h:"Чек-лист запуска",d:"Что сделать перед первой продажей."},
+{t:"b",n:"B3",k:"b3",h:"Частые ошибки",d:"На чём новички теряют время и деньги."}
+];
+
+var g=document.getElementById("c3g");
+if(g){
+var sec=g.closest("section");
+function draw2(f){
+var h="";
+for(var i=0;i<D2.length;i++){
+var c=D2[i];
+if(f!=="all"&&c.t!==f)continue;
+var bd='<div class="bd"><div class="tg">'+(c.t==="m"?"МОДУЛЬ ":"БОНУС ")+c.n+'</div><div class="tt">'+c.h+'</div><div class="tx">'+c.d+'</div></div>';
+if(c.t==="m"){
+h+='<div class="cr m"><img loading="lazy" alt="'+c.h+'" src="'+c.i+'">'+bd+'</div>';
+}else{
+h+='<div class="cr b"><img loading="lazy" alt="'+c.h+'" data-k="'+c.k+'" data-n="0" src="'+C2[c.k][0]+'" onerror="rzf(this)"><div class="bn">'+c.n+'</div>'+bd+'</div>';
+}
+}
+g.innerHTML=h;
+}
+draw2("all");
+var bs=sec.querySelectorAll(".fl button");
+for(var j=0;j<bs.length;j++){
+bs[j].onclick=function(){
+for(var q=0;q<bs.length;q++)bs[q].className="";
+this.className="on";
+draw2(this.getAttribute("data-f"));
+};
+}
+}
+}catch(e){}
+</script>
