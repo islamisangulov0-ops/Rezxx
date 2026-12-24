@@ -1,334 +1,334 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="dark">
+<html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Playerok с нуля — курс от Rezxx</title>
+<title>Rezxx — курс по Playerok для новичков</title>
 <meta name="description" content="Курс для новичков по Playerok от Rezxx. Полный курс — 4 000 ₽.">
+<meta name="theme-color" content="#070812">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#07050f;--bg2:#0f0a1f;--card:#14102a;--hdr:#07050f;
-  --text:#fff;--muted:#a79fc4;--accent:#a855f7;--accent-hi:#c084fc;--blue:#3b82f6;
-  --line:rgba(168,85,247,.28);--glow:rgba(168,85,247,.45);--stroke:rgba(168,85,247,.22);
-}
-html[data-theme="light"]{
-  --bg:#f6f2ff;--bg2:#ebe3ff;--card:#fff;--hdr:#f6f2ff;
-  --text:#1a1233;--muted:#6b6288;--accent:#9333ea;--accent-hi:#7c3aed;
-  --line:rgba(124,58,237,.22);--glow:rgba(168,85,247,.28);--stroke:rgba(124,58,237,.18);
+  --bg:#070812;--panel:#0d0f20;--panel2:#121530;--line:rgba(255,255,255,.08);--line2:rgba(167,139,250,.28);
+  --text:#eef0ff;--muted:#8b90ad;--accent:#a78bfa;--accent2:#60a5fa;--ok:#4ade80;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
-body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;overflow-x:hidden}
+body{font-family:Onest,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;overflow-x:hidden;position:relative}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+img{display:block;max-width:100%}
+.mono{font-family:"JetBrains Mono",monospace}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+body.nostars #stars{display:none}
+header,main,footer{position:relative;z-index:1}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
 
 /* header */
-header{position:sticky;top:0;z-index:50;background:var(--hdr);border-bottom:1px solid var(--line)}
-.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;max-width:1100px;margin:0 auto}
-.brand{display:flex;align-items:center;gap:8px;white-space:nowrap}
-.logo{font-family:Unbounded,sans-serif;font-weight:800;font-size:18px;letter-spacing:-.5px}
-.logo b{color:var(--blue)}
-.by{font-size:11px;font-weight:800;padding:4px 9px;border:1px solid var(--line);border-radius:99px;color:var(--accent-hi);font-style:italic}
-.act{display:flex;align-items:center;gap:8px}
-.ic{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:16px;display:grid;place-items:center}
-.pill{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,var(--accent),#7c3aed);color:#fff;font-weight:800;font-size:13px;padding:9px 14px;border-radius:99px;white-space:nowrap;box-shadow:0 6px 20px var(--glow)}
-.tabs{display:flex;gap:6px;padding:0 14px 10px;max-width:1100px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tabs a{flex:none;font-size:13px;font-weight:600;color:var(--muted);padding:7px 14px;border-radius:99px;border:1px solid transparent}
-.tabs a:first-child{background:var(--card);border-color:var(--line);color:var(--text)}
+header{position:sticky;top:0;z-index:60;background:#070812;border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:58px}
+.lg{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+.lg i{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px;background:linear-gradient(135deg,#7c3aed,#3b82f6);box-shadow:0 0 18px rgba(124,58,237,.5)}
+.nav{display:none;gap:26px;font-size:13.5px;color:var(--muted)}
+.nav a:hover{color:var(--text)}
+.hr{display:flex;align-items:center;gap:8px}
+.chipbtn{height:34px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--panel);font-size:12px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 20px;border-radius:99px;font-weight:600;font-size:13.5px;white-space:nowrap;transition:transform .2s,box-shadow .2s}
+.btn:active{transform:scale(.97)}
+.btn.w{background:#eef0ff;color:#0a0b1c}
+.btn.w:hover{box-shadow:0 0 28px rgba(167,139,250,.45)}
+.btn.g{border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--text)}
+.btn.sm{height:34px;padding:0 15px;font-size:12.5px}
+.burger{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:18px}
+.mnav{display:none;border-top:1px solid var(--line);background:#070812;padding:8px 18px 14px}
+.mnav.open{display:block}
+.mnav a{display:block;padding:11px 0;color:var(--muted);font-size:15px;border-bottom:1px solid var(--line)}
+@media(min-width:860px){.nav{display:flex}.burger,.mnav{display:none!important}}
 
-/* stage */
-.stage{position:relative;overflow:hidden;min-height:430px;padding:62px 0 96px;display:flex;align-items:center;justify-content:center;touch-action:pan-y;
-  background:radial-gradient(ellipse 70% 60% at 50% 55%,var(--glow),transparent 70%),linear-gradient(180deg,var(--bg2),var(--bg))}
-.bgword{position:absolute;left:0;top:50%;margin-top:-17vw;white-space:nowrap;font-family:Unbounded,sans-serif;font-weight:800;font-size:30vw;line-height:1;
-  color:transparent;-webkit-text-stroke:1.5px var(--stroke);animation:marq 50s linear infinite;pointer-events:none;will-change:transform}
-@keyframes marq{to{transform:translateX(-50%)}}
-.chip{position:absolute;top:14px;z-index:3;font-size:12px;font-weight:800;padding:7px 13px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
-.chip.l{left:14px}.chip.r{right:14px;color:var(--accent-hi)}
-.arr{position:absolute;top:50%;margin-top:-34px;z-index:4;width:40px;height:40px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-size:18px;display:grid;place-items:center}
-.arr.l{left:8px}.arr.r{right:8px}
-.label{position:absolute;bottom:72px;left:50%;transform:translateX(-50%);z-index:3;font-size:12px;font-weight:800;padding:7px 16px;border-radius:99px;background:rgba(0,0,0,.55);color:#fff;border:1px solid var(--line);white-space:nowrap}
-.pause{position:absolute;right:14px;bottom:72px;z-index:4;width:34px;height:34px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-size:11px;font-weight:800;letter-spacing:-1px;display:grid;place-items:center}
+/* common */
+section{padding:76px 0 0;scroll-margin-top:60px}
+.eyebrow{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+.eyebrow:before{content:"";width:6px;height:6px;background:var(--accent2);transform:rotate(45deg)}
+h1,h2{font-weight:600;letter-spacing:-.02em;line-height:1.1}
+h2{font-size:clamp(26px,6.4vw,40px);margin:14px 0 12px}
+.lead{color:var(--muted);font-size:15px;max-width:560px}
+.grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
 
-/* 3D object */
-.scene{position:relative;z-index:2;perspective:900px;width:min(82vw,520px)}
-.sway{animation:sway 7s ease-in-out infinite;transform-style:preserve-3d}
-@keyframes sway{0%,100%{transform:translateY(0) rotateY(-7deg)}50%{transform:translateY(-10px) rotateY(7deg)}}
-#obj{transform-style:preserve-3d;transition:transform .18s ease-out}
-.pop{position:relative;transform-style:preserve-3d;animation:pop .5s ease both}
-@keyframes pop{from{opacity:0;transform:scale(.88) translateY(14px)}to{opacity:1;transform:none}}
-.frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid var(--line);
-  background:linear-gradient(135deg,#2a1457,#0b0718);box-shadow:0 24px 60px var(--glow)}
-.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.sh{position:absolute;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--accent-hi),#5b21b6);box-shadow:0 10px 24px var(--glow);animation:fl 5s ease-in-out infinite}
-.sh.s1{top:-16px;right:-12px;transform:translateZ(60px) rotate(14deg)}
-.sh.s2{bottom:-14px;left:-12px;width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--blue),#4c1d95);transform:translateZ(80px) rotate(-12deg);animation-delay:-2s}
-@keyframes fl{50%{margin-top:-8px}}
-.off *{animation-play-state:paused!important}
+/* hero */
+.hero{padding:44px 0 0;display:grid;gap:34px}
+@media(min-width:900px){.hero{grid-template-columns:1.05fr .95fr;align-items:center;gap:48px;padding-top:70px}}
+.pillrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tagp{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.05em;padding:5px 10px;border-radius:99px;border:1px solid var(--line2);color:var(--accent);background:rgba(167,139,250,.08)}
+.hero h1{font-size:clamp(34px,9.5vw,60px);margin:18px 0 16px}
+.hero .lead{font-size:16px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 16px}
+.fine{font-size:12.5px;color:var(--muted);max-width:480px}
 
-/* info card */
-.info{position:relative;z-index:6;max-width:540px;margin:-62px 14px 0;padding:20px;border-radius:24px;background:var(--card);border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.35),0 0 40px var(--glow)}
-@media(min-width:580px){.info{margin-left:auto;margin-right:auto}}
-.fade{animation:fd .45s ease both}
-@keyframes fd{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--accent-hi);padding:5px 11px;border:1px solid var(--line);border-radius:99px}
-.info h2{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(20px,5.5vw,28px);line-height:1.15;margin:12px 0 8px}
-.info p{color:var(--muted);font-size:14px}
-.buyrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
-.price{font-family:Unbounded,sans-serif;font-weight:800;font-size:24px}
-.price small{display:block;font-family:Manrope,sans-serif;font-weight:600;font-size:11px;color:var(--muted)}
-.dots{display:flex;justify-content:center;gap:7px;margin-top:16px}
-.dots i{width:7px;height:7px;border-radius:99px;background:var(--line);transition:.3s;cursor:pointer}
-.dots i.on{width:24px;background:var(--accent)}
+.hcw{perspective:1000px}
+.hcf{animation:flt 6s ease-in-out infinite}
+@keyframes flt{50%{transform:translateY(-8px)}}
+.hc{transform-style:preserve-3d;transition:transform .2s ease-out;border:1px solid var(--line);border-radius:22px;padding:12px;background:linear-gradient(180deg,var(--panel2),var(--panel));box-shadow:0 30px 80px rgba(80,50,200,.25)}
+.hc-top{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 12px;font-size:12.5px;font-weight:500}
+.hc-top span:first-child{display:flex;align-items:center;gap:8px}
+.hc-top span:first-child:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.hc-top .mono{font-size:10px;color:var(--muted);letter-spacing:.08em}
+.ph{position:relative;overflow:hidden;background:linear-gradient(135deg,#2a1457,#0b0718)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.hc-main{border-radius:14px;overflow:hidden;border:1px solid var(--line);transform:translateZ(30px)}
+.hc-main .ph{aspect-ratio:16/9}
+.cap{padding:12px 14px;background:rgba(7,8,18,.6)}
+.cap .eyebrow{font-size:9.5px}
+.cap .eyebrow:before{display:none}
+.cap b{display:block;font-size:15px;margin-top:2px}
+.cap small{color:var(--muted);font-size:12.5px}
+.hc-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;transform:translateZ(18px)}
+.mini{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:rgba(255,255,255,.02)}
+.mini .ph{aspect-ratio:16/9}
+.mini div.t{padding:10px 11px 12px}
+.mini .eyebrow{font-size:9px}
+.mini .eyebrow:before{display:none}
+.mini b{display:block;font-size:13px;margin-top:2px;line-height:1.25}
 
-/* sections */
-section{max-width:1100px;margin:0 auto;padding:64px 14px 0;scroll-margin-top:100px}
-.num{font-size:13px;font-weight:800;color:var(--accent-hi);letter-spacing:1px}
-h3.big{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(30px,9vw,52px);line-height:1.05;margin:6px 0 10px;letter-spacing:-1px}
-.sub{color:var(--muted);font-size:14px;max-width:520px}
-.filters{display:flex;gap:8px;margin:20px 0 16px;overflow-x:auto;scrollbar-width:none}
-.filters button{flex:none;padding:9px 18px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:13px}
-.filters button.on{background:linear-gradient(135deg,var(--accent),#7c3aed);border-color:transparent;color:#fff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr)}}
-.c{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 14px 14px;display:flex;flex-direction:column;min-height:150px;overflow:hidden}
-.c:before{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 70%);pointer-events:none}
-.c[hidden]{display:none}
-.no{font-family:Unbounded,sans-serif;font-weight:800;font-size:40px;line-height:1;margin-bottom:18px;
-  background:linear-gradient(135deg,var(--accent-hi),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
-.c h4{font-size:15px;font-weight:800;margin:auto 0 2px;padding-right:38px;line-height:1.25}
-.c .k{font-size:11px;color:var(--muted);font-weight:600}
-.plus{position:absolute;right:10px;bottom:10px;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#7c3aed);color:#fff;font-size:20px;line-height:1;display:grid;place-items:center;transition:transform .3s}
-.c.open .plus{transform:rotate(45deg)}
-.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
-.more>div{overflow:hidden}
-.c.open .more{grid-template-rows:1fr}
-.more p{font-size:12.5px;color:var(--muted);padding:8px 38px 4px 0}
+/* stats */
+.stats{margin-top:54px;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:18px;background:rgba(13,15,32,.6);overflow:hidden}
+@media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{padding:20px 18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat b{display:block;font-size:26px;font-weight:600;letter-spacing:-.02em}
+.stat span{font-size:12px;color:var(--muted)}
+.stats .stat:nth-child(2n){border-right:0}
+.stats .stat:nth-child(n+3){border-bottom:0}
+@media(min-width:760px){.stats .stat{border-bottom:0}.stats .stat:nth-child(2n){border-right:1px solid var(--line)}.stats .stat:last-child{border-right:0}}
 
-.tar{margin-top:20px;max-width:480px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:24px;box-shadow:0 0 50px var(--glow)}
-.tar .price{font-size:38px;margin:6px 0 14px}
-.tar ul{list-style:none;display:grid;gap:10px;margin-bottom:20px}
-.tar li{font-size:14px;padding-left:26px;position:relative}
-.tar li:before{content:"✓";position:absolute;left:0;color:var(--accent-hi);font-weight:800}
-.tar .pill{width:100%;justify-content:center;padding:14px;font-size:15px}
-.steps{display:grid;gap:12px;margin-top:20px}
+/* offer */
+.offer{border:1px solid var(--line);border-radius:22px;padding:24px 20px;background:radial-gradient(ellipse 60% 80% at 100% 0,rgba(124,58,237,.22),transparent 70%),var(--panel)}
+.offer h2{font-size:clamp(22px,5.4vw,32px)}
+.checks{display:flex;flex-wrap:wrap;gap:8px 18px;margin:16px 0 20px;font-size:12.5px;color:var(--muted)}
+.checks span:before{content:"✓";color:var(--ok);margin-right:6px}
+.pbox{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:rgba(7,8,18,.55);margin-bottom:14px}
+.pbox .mono{font-size:10px;color:var(--accent);letter-spacing:.08em}
+.pbox b{display:block;font-size:30px;font-weight:600;margin-top:4px}
+.pbox small{color:var(--muted);font-size:12px}
+.offer .btn{width:100%}
+
+/* catalog */
+.sh{display:flex;flex-direction:column;gap:14px}
+.filters{display:flex;gap:8px;margin:24px 0 18px;overflow-x:auto;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:none;height:36px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--panel);font-size:13px;color:var(--muted)}
+.filters button.on{background:rgba(167,139,250,.14);border-color:var(--line2);color:var(--text)}
+.filters button em{font-style:normal;font-family:"JetBrains Mono",monospace;font-size:10px;margin-left:6px;opacity:.7}
+.cg{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:560px){.cg{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.cg{grid-template-columns:repeat(3,1fr)}}
+.cd{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel);display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.cd:hover{transform:translateY(-4px);border-color:var(--line2)}
+.cd[hidden]{display:none}
+.cd .ph{aspect-ratio:16/9}
+.cd .badge{position:absolute;left:10px;top:10px;font-size:10.5px;padding:4px 9px;border-radius:7px;background:rgba(7,8,18,.8);border:1px solid var(--line);z-index:2}
+.cd .no{position:absolute;right:12px;top:10px;font-size:11px;color:rgba(255,255,255,.75);z-index:2}
+.bn{display:grid;place-items:center;height:100%;font-weight:600;font-size:54px;letter-spacing:-.03em}
+.cd .bd{padding:16px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cd h3{font-size:16.5px;font-weight:600}
+.cd p{font-size:13.5px;color:var(--muted)}
+.cd .lk{margin-top:auto;padding-top:10px;font-size:12.5px;color:var(--accent2)}
+
+/* steps */
+.steps{display:grid;gap:0;margin-top:28px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(13,15,32,.6)}
 @media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
-.st{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
-.st b{display:block;font-family:Unbounded,sans-serif;font-size:26px;color:var(--accent-hi);margin-bottom:4px}
-.st span{font-size:14px;color:var(--muted)}
-.contact{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:24px;text-align:center}
-.contact .pill{margin-top:14px;padding:13px 22px}
-footer{max-width:1100px;margin:0 auto;padding:44px 14px 40px;text-align:center;color:var(--muted);font-size:12px}
-footer p+p{margin-top:6px;opacity:.75}
+.sp{padding:22px 20px 24px;border-bottom:1px solid var(--line)}
+.sp:last-child{border-bottom:0}
+@media(min-width:760px){.sp{border-bottom:0;border-right:1px solid var(--line)}.sp:last-child{border-right:0}}
+.sp .mono{font-size:11px;color:var(--accent)}
+.sp h3{font-size:18px;font-weight:600;margin:26px 0 6px}
+.sp p{font-size:13.5px;color:var(--muted)}
 
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* tariff */
+.tr{margin-top:28px;max-width:520px;border:1px solid var(--line2);border-radius:22px;padding:24px 22px;background:radial-gradient(ellipse 70% 60% at 50% 0,rgba(124,58,237,.25),transparent 70%),var(--panel2);box-shadow:0 0 60px rgba(124,58,237,.18)}
+.tr .row{display:flex;justify-content:space-between;align-items:center}
+.tr h3{font-size:28px;font-weight:600;margin:12px 0 2px}
+.tr .sm{color:var(--muted);font-size:13px}
+.price{font-size:44px;font-weight:600;letter-spacing:-.03em;margin:16px 0 4px}
+.price small{font-size:14px;color:var(--muted);font-weight:400;letter-spacing:0}
+.tr .ln{height:1px;background:var(--line);margin:18px 0}
+.tr ul{list-style:none;display:grid;gap:11px;margin-bottom:22px}
+.tr li{font-size:14px;padding-left:24px;position:relative}
+.tr li:before{content:"✓";position:absolute;left:0;color:var(--ok)}
+.tr .btn{width:100%}
+.note{margin-top:14px;font-size:12.5px;color:var(--muted);max-width:520px}
+
+/* faq */
+.fq{display:grid;gap:34px}
+@media(min-width:900px){.fq{grid-template-columns:.8fr 1.2fr;gap:60px}}
+.fq details{border-top:1px solid var(--line)}
+.fq details:last-child{border-bottom:1px solid var(--line)}
+.fq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 0;font-size:15px;font-weight:500}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary:after{content:"+";flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);transition:transform .25s}
+.fq details[open] summary:after{transform:rotate(45deg);color:var(--accent)}
+.fq details p{padding:0 40px 18px 0;font-size:14px;color:var(--muted)}
+.help{margin-top:22px;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--panel);max-width:340px}
+.help b{display:block;font-size:14px;margin-bottom:4px}
+.help p{font-size:13px;color:var(--muted);margin-bottom:10px}
+.help a{font-size:13px;font-weight:600}
+
+/* final */
+.fin{position:relative;overflow:hidden;border:1px solid var(--line2);border-radius:24px;padding:34px 22px;background:radial-gradient(ellipse 80% 90% at 20% 0,rgba(96,70,230,.35),transparent 70%),var(--panel)}
+.fin:after{content:"4000";position:absolute;right:-10px;bottom:-26px;font-weight:700;font-size:130px;letter-spacing:-.05em;color:rgba(255,255,255,.035);pointer-events:none}
+.fin h2{font-size:clamp(28px,7.4vw,48px);margin-top:14px;position:relative}
+.fin p{color:var(--muted);font-size:14.5px;max-width:520px;position:relative}
+.fin .cta{position:relative;margin-bottom:0}
+
+footer{margin-top:80px;border-top:1px solid var(--line);padding:38px 0 34px}
+.fg{display:grid;gap:30px}
+@media(min-width:760px){.fg{grid-template-columns:1.4fr 1fr 1fr}}
+footer p,footer a{font-size:13px;color:var(--muted)}
+footer a:hover{color:var(--text)}
+footer .col{display:grid;gap:9px;align-content:start}
+footer h4{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--text);opacity:.7;margin-bottom:4px;font-weight:400}
+.fb{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted)}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<canvas id="stars"></canvas>
 
 <header>
-  <div class="top">
-    <div class="brand"><span class="logo">Player<b>ok</b></span><span class="by">by Rezxx</span></div>
-    <div class="act">
-      <button class="ic" id="theme" aria-label="Тема">🌗</button>
-      <a class="pill" data-tg href="https://t.me/Rezxx_x" target="_blank" rel="noopener">Купить ↗</a>
+  <div class="wrap hd">
+    <a class="lg" href="#top"><i>R</i>Rezxx</a>
+    <nav class="nav">
+      <a href="#about">О курсе</a><a href="#program">Программа</a><a href="#steps">Как купить</a><a href="#tariff">Тариф</a><a href="#faq">Вопросы</a>
+    </nav>
+    <div class="hr">
+      <button class="chipbtn" id="starbtn">Звёзды вкл</button>
+      <a class="btn w sm" data-tg href="https://t.me/Rezxx_x" target="_blank" rel="noopener">Купить</a>
+      <button class="burger" id="burger" aria-label="Меню">☰</button>
     </div>
   </div>
-  <nav class="tabs">
-    <a href="#home">Главная</a><a href="#program">Программа</a><a href="#tariff">Тариф</a><a href="#contact">Связь</a>
-  </nav>
+  <div class="mnav" id="mnav">
+    <a href="#about">О курсе</a><a href="#program">Программа</a><a href="#steps">Как купить</a><a href="#tariff">Тариф</a><a href="#faq">Вопросы</a>
+  </div>
 </header>
 
-<main id="home">
-  <div class="stage" id="stage">
-    <div class="bgword" id="bgword"></div>
-    <div class="chip l">4 модуля</div>
-    <div class="chip r">всего 4 000 ₽</div>
-    <button class="arr l" id="prev" aria-label="Назад">‹</button>
-    <button class="arr r" id="next" aria-label="Вперёд">›</button>
-    <div class="scene" id="scene"><div class="sway"><div id="obj"></div></div></div>
-    <div class="label" id="label"></div>
-    <button class="pause" id="pause" aria-label="Пауза">II</button>
-  </div>
+<main id="top">
+  <div class="wrap">
+    <div class="hero">
+      <div class="rv">
+        <div class="pillrow"><span class="eyebrow">Курс для новичков · Playerok</span></div>
+        <h1>Начни зарабатывать на Playerok <span class="grad">с нуля.</span></h1>
+        <p class="lead">Пошаговый курс: от регистрации и выбора ниши до оформления лотов и общения с покупателями. Без воды и сложных терминов.</p>
+        <div class="cta">
+          <a class="btn w" data-tg href="https://t.me/Rezxx_x" target="_blank" rel="noopener">Купить курс →</a>
+          <a class="btn g" href="#program">Смотреть программу ↗</a>
+        </div>
+        <p class="fine">Оплата и доступ — через Telegram @Rezxx_x. Напиши, договоримся о способе оплаты и я отправлю материалы.</p>
+      </div>
 
-  <div class="info">
-    <div id="ibody">
-      <span class="tag" id="tag"></span>
-      <h2 id="title"></h2>
-      <p id="desc"></p>
+      <div class="hcw rv">
+        <div class="hcf">
+          <div class="hc" id="tilt">
+            <div class="hc-top"><span>Программа курса</span><span class="mono">REZXX / КУРС</span></div>
+            <div class="hc-main">
+              <div class="ph"><img src="01_glavny_banner.png" alt="" decoding="async" onerror="this.remove()"></div>
+              <div class="cap"><span class="eyebrow">Модули</span><b>Курсы для новичков на Playerok</b><small>Начни зарабатывать на цифровых товарах</small></div>
+            </div>
+            <div class="hc-row">
+              <div class="mini"><div class="ph"><img src="02_obuchenie_s_nulya.png" alt="" decoding="async" onerror="this.remove()"></div><div class="t"><span class="eyebrow">Обучение</span><b>Обучение с нуля</b></div></div>
+              <div class="mini"><div class="ph"><img src="04_svoi_magazin.png" alt="" decoding="async" onerror="this.remove()"></div><div class="t"><span class="eyebrow">Магазин</span><b>Свой магазин</b></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="buyrow">
-      <div class="price">4 000 ₽<small>полный курс</small></div>
-      <a class="pill" data-tg href="https://t.me/Rezxx_x" target="_blank" rel="noopener">Купить +</a>
+
+    <div class="stats rv">
+      <div class="stat"><b>4</b><span>модуля курса</span></div>
+      <div class="stat"><b>3</b><span>бонуса в комплекте</span></div>
+      <div class="stat"><b>4 000 ₽</b><span>один тариф, всё включено</span></div>
+      <div class="stat"><b>Telegram</b><span>оплата и связь с автором</span></div>
     </div>
-    <div class="dots" id="dots"></div>
   </div>
-</main>
 
-<section id="program">
-  <div class="num">01</div>
-  <h3 class="big">Программа</h3>
-  <p class="sub">Курс для тех, кто начинает с нуля. Нажми «+», чтобы раскрыть карточку.</p>
-  <div class="filters" id="filters">
-    <button class="on" data-f="all">Все</button>
-    <button data-f="m">Модули</button>
-    <button data-f="b">Бонусы</button>
-  </div>
-  <div class="grid" id="grid"></div>
-</section>
+  <section id="about">
+    <div class="wrap">
+      <div class="offer rv">
+        <span class="eyebrow">Полный курс</span>
+        <h2>Один тариф — <span class="grad">всё включено</span></h2>
+        <p class="lead">Не нужно выбирать между пакетами: сразу все модули и бонусы за одну цену.</p>
+        <div class="checks"><span>4 модуля</span><span>3 бонуса</span><span>Для новичков</span><span>Материалы по порядку</span></div>
+        <div class="pbox"><span class="mono">ПОЛНЫЙ КУРС</span><b>4 000 ₽</b><small>за полный доступ к материалам</small></div>
+        <a class="btn w" data-tg href="https://t.me/Rezxx_x" target="_blank" rel="noopener">Написать в Telegram →</a>
+      </div>
+    </div>
+  </section>
 
-<section id="tariff">
-  <div class="num">02</div>
-  <h3 class="big">Тариф</h3>
-  <div class="tar">
-    <span class="tag">Полный курс</span>
-    <div class="price">4 000 ₽</div>
-    <ul>
-      <li>Все 4 модуля курса</li>
-      <li>3 бонуса: шаблоны, чек-лист, разбор ошибок</li>
-      <li>Пошаговые материалы для новичков</li>
-    </ul>
-    <a class="pill" data-tg href="https://t.me/Rezxx_x" target="_blank" rel="noopener">Купить в Telegram ↗</a>
-  </div>
-</section>
+  <section id="program">
+    <div class="wrap">
+      <div class="sh rv">
+        <span class="eyebrow">Программа · 7 материалов</span>
+        <h2>Что ты получишь</h2>
+        <p class="lead">4 модуля по порядку — от первых шагов до первых сделок, и 3 бонуса, которые экономят время.</p>
+      </div>
+      <div class="filters rv" id="filters">
+        <button class="on" data-f="all">Все<em>7</em></button>
+        <button data-f="m">Модули<em>4</em></button>
+        <button data-f="b">Бонусы<em>3</em></button>
+      </div>
+      <div class="cg" id="cg"></div>
+    </div>
+  </section>
 
-<section id="how">
-  <div class="num">03</div>
-  <h3 class="big">Как купить</h3>
-  <div class="steps">
-    <div class="st"><b>1</b><span>Нажми «Купить» на сайте.</span></div>
-    <div class="st"><b>2</b><span>Напиши мне в Telegram @Rezxx_x.</span></div>
-    <div class="st"><b>3</b><span>Договариваемся об оплате и я отправляю материалы.</span></div>
-  </div>
-</section>
+  <section id="steps">
+    <div class="wrap">
+      <div class="rv">
+        <span class="eyebrow">Как купить</span>
+        <h2>Три шага — и ты в курсе</h2>
+        <p class="lead">Без регистрации на сайте и лишних форм. Всё происходит в Telegram.</p>
+      </div>
+      <div class="steps rv">
+        <div class="sp"><span class="mono">01</span><h3>Напиши в Telegram</h3><p>Нажми «Купить» — откроется чат с @Rezxx_x с готовым сообщением.</p></div>
+        <div class="sp"><span class="mono">02</span><h3>Договоримся об оплате</h3><p>Подскажу, как оплатить 4 000 ₽, и отвечу на твои вопросы.</p></div>
+        <div class="sp"><span class="mono">03</span><h3>Получи материалы</h3><p>После оплаты отправлю курс — и можно начинать учиться.</p></div>
+      </div>
+    </div>
+  </section>
 
-<section id="contact">
-  <div class="num">04</div>
-  <h3 class="big">Связь</h3>
-  <div class="contact">
-    <p class="sub" style="margin:0 auto">Остались вопросы? Пиши напрямую в Telegram.</p>
-    <a class="pill" data-tg href="https://t.me/Rezxx_x" target="_blank" rel="noopener">@Rezxx_x ↗</a>
-  </div>
-</section>
+  <section id="tariff">
+    <div class="wrap">
+      <div class="rv">
+        <span class="eyebrow">Тариф</span>
+        <h2>Одна цена, <span class="grad">без доплат</span></h2>
+      </div>
+      <div class="tr rv">
+        <div class="row"><span class="eyebrow">Единственный тариф</span><span class="tagp">Полный курс</span></div>
+        <h3>Курс по Playerok</h3>
+        <span class="sm">Для тех, кто начинает с нуля</span>
+        <div class="price">4 000 ₽</div>
+        <div class="ln"></div>
+        <ul>
+          <li>Все 4 модуля курса</li>
+          <li>3 бонуса: шаблоны описаний, чек-лист запуска, разбор частых ошибок</li>
+          <li>Пошаговые материалы для новичков</li>
+        </ul>
+        <a class="btn w" data-tg href="https://t.me/Rezxx_x" target="_blank" rel="noopener">Купить в Telegram →</a>
+      </div>
+      <p class="note rv">Способ оплаты согласуем в личных сообщениях.</p>
+    </div>
+  </section>
 
-<footer>
-  <p>© <span id="year">2026</span> Rezxx. Все права защищены.</p>
-  <p>Сайт не является официальным сайтом Playerok.</p>
-</footer>
-
-<script>
-const TG="https://t.me/Rezxx_x", MSG="Привет! Хочу купить курс по Playerok";
-
-/* ===== ФОТО: имена файлов в репозитории ===== */
-const PHOTOS={
-  p1:"01_glavny_banner.png",
-  p2:"02_obuchenie_s_nulya.png",
-  p3:"03_realny_zarabotok.png",
-  p4:"04_svoi_magazin.png"
-};
-
-const slides=[
- {w:"PLAYEROK ",tag:"Курс для новичков",title:"Курсы для новичков на Playerok",desc:"Начни зарабатывать на цифровых товарах: пошаговый курс от первых шагов до первых продаж.",label:"Для новичков",img:PHOTOS.p1},
- {w:"СТАРТ ",tag:"Обучение",title:"Обучение с нуля",desc:"Понятные материалы, даже если ты никогда не работал на Playerok.",label:"Обучение с нуля",img:PHOTOS.p2},
- {w:"ЗАРАБОТОК ",tag:"Практика",title:"Курсы для реального заработка",desc:"Востребованные навыки и рабочие методы, чтобы начать продавать на Playerok.",label:"Заработок",img:PHOTOS.p3},
- {w:"МАГАЗИН ",tag:"Свой магазин",title:"Создай свой успешный магазин",desc:"Как открыть и развивать магазин на Playerok без лишних сложностей.",label:"Свой магазин",img:PHOTOS.p4}
-];
-const items=[
- {k:"m",n:"01",t:"Старт на Playerok",d:"Регистрация, настройка профиля, знакомство с площадкой и её правилами."},
- {k:"m",n:"02",t:"Выбор ниши",d:"Как искать, что продавать, и как оценить спрос и конкуренцию."},
- {k:"m",n:"03",t:"Оформление лотов",d:"Название, описание и цена так, чтобы лот замечали."},
- {k:"m",n:"04",t:"Продажи и общение",d:"Как отвечать покупателям, вести сделку и получать хорошие отзывы."},
- {k:"b",n:"B1",t:"Шаблоны описаний",d:"Готовые шаблоны, которые можно взять за основу и подстроить под себя."},
- {k:"b",n:"B2",t:"Чек-лист запуска",d:"Короткий список шагов, чтобы ничего не забыть перед первым лотом."},
- {k:"b",n:"B3",t:"Частые ошибки",d:"Разбор типичных ошибок новичков и как их избежать."}
-];
-
-const $=s=>document.querySelector(s);
-const restart=el=>{el.classList.remove("fade");void el.offsetWidth;el.classList.add("fade")};
-
-/* ссылки на Telegram */
-document.querySelectorAll("[data-tg]").forEach(a=>a.href=TG+"?text="+encodeURIComponent(MSG));
-$("#year").textContent=new Date().getFullYear();
-
-/* тема */
-const root=document.documentElement;
-try{const t=localStorage.getItem("rz-theme");if(t)root.dataset.theme=t}catch(e){}
-$("#theme").onclick=()=>{
-  const n=root.dataset.theme==="dark"?"light":"dark";
-  root.dataset.theme=n;try{localStorage.setItem("rz-theme",n)}catch(e){}
-};
-
-/* слайдер */
-let idx=0,playing=true,visible=true,timer=null;
-const dots=$("#dots");
-slides.forEach((_,i)=>{const d=document.createElement("i");d.onclick=()=>{show(i);reset()};dots.appendChild(d)});
-function show(i){
-  idx=(i+slides.length)%slides.length;
-  const s=slides[idx];
-  $("#bgword").textContent=s.w.repeat(8);
-  $("#tag").textContent=s.tag;
-  $("#title").textContent=s.title;
-  $("#desc").textContent=s.desc;
-  $("#label").textContent=s.label;
-  $("#obj").innerHTML='<div class="pop"><div class="frame">'+
-    (s.img?'<img src="'+s.img+'" alt="" decoding="async" onerror="this.remove()">':'')+
-    '</div><i class="sh s1"></i><i class="sh s2"></i></div>';
-  restart($("#ibody"));
-  [...dots.children].forEach((d,k)=>d.classList.toggle("on",k===idx));
-}
-function reset(){clearInterval(timer);if(playing)timer=setInterval(()=>{if(visible)show(idx+1)},5500)}
-$("#next").onclick=()=>{show(idx+1);reset()};
-$("#prev").onclick=()=>{show(idx-1);reset()};
-$("#pause").onclick=function(){playing=!playing;this.textContent=playing?"II":"▶";reset()};
-show(0);reset();
-
-/* свайп */
-const stage=$("#stage");let sx=0;
-stage.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});
-stage.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50){show(idx+(dx<0?1:-1));reset()}},{passive:true});
-
-/* 3D-наклон (только transform) */
-const scene=$("#scene"),obj=$("#obj");let raf=0,rx=0,ry=0;
-const apply=()=>{obj.style.transform="rotateX("+rx+"deg) rotateY("+ry+"deg)";raf=0};
-scene.addEventListener("pointermove",e=>{
-  const r=scene.getBoundingClientRect();
-  ry=((e.clientX-r.left)/r.width-.5)*26;
-  rx=-((e.clientY-r.top)/r.height-.5)*20;
-  if(!raf)raf=requestAnimationFrame(apply);
-});
-["pointerleave","pointerup","pointercancel"].forEach(ev=>scene.addEventListener(ev,()=>{rx=0;ry=0;if(!raf)raf=requestAnimationFrame(apply)}));
-
-/* пауза анимаций вне экрана */
-if("IntersectionObserver" in window){
-  new IntersectionObserver(en=>{visible=en[0].isIntersecting;stage.classList.toggle("off",!visible)},{threshold:.05}).observe(stage);
-}
-
-/* карточки программы */
-const grid=$("#grid");
-items.forEach(it=>{
-  const c=document.createElement("div");
-  c.className="c";c.dataset.k=it.k;
-  c.innerHTML='<div class="no">'+it.n+'</div>'+
-    '<h4>'+it.t+'</h4><div class="k">'+(it.k==="m"?"Модуль":"Бонус")+'</div>'+
-    '<div class="more"><div><p>'+it.d+'</p></div></div>'+
-    '<button class="plus" aria-label="Открыть" aria-expanded="false">+</button>';
-  c.querySelector(".plus").onclick=function(){
-    const o=c.classList.toggle("open");this.setAttribute("aria-expanded",o);
-  };
-  grid.appendChild(c);
-});
-$("#filters").onclick=e=>{
-  const b=e.target.closest("button");if(!b)return;
-  document.querySelectorAll("#filters button").forEach(x=>x.classList.toggle("on",x===b));
-  const f=b.dataset.f;
-  grid.querySelectorAll(".c").forEach(c=>c.hidden=!(f==="all"||c.dataset.k===f));
-};
-
-/* подгрузка остальных фото после загрузки страницы */
-window.addEventListener("load",()=>{slides.forEach(s=>{if(s.img){const i=new Image();i.src=s.img}})});
-</script>
-</body>
-</html>
+  <section id="faq">
+    <div class="wrap">
+      <div class="fq">
+        <div class="rv">
+          <span class="eyebrow">Вопросы</span>
+          <h2>Что спрашивают перед покупкой</h2>
+          <p class="lead">Не нашёл свой вопрос — напиши в Telegram.</p>
+          <div class="help"><b>Помогу в Telegram</b><p>Отвечу на вопросы по курсу и оплате.</p><a data-tg href="https://t.me/Rezxx_x" target="_blank" rel="noopener">Написать @Rezxx_x →</a></div>
+        </div>
+        <div class="rv">
+          <details><summary>Нужен ли опыт, чтобы начать?</summary><p>Нет. Курс сделан для новичков и начинается с самых первых шагов.</p></details>
+          <details><summary>Как я получу курс после оплаты?</summary><p>Ты пишешь мне в Telegram, мы договариваемся об оплате
