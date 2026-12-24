@@ -10,12 +10,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#07050f;--bg2:#0f0a1f;--card:#14102a;--hdr:rgba(7,5,15,.96);
+  --bg:#07050f;--bg2:#0f0a1f;--card:#14102a;--hdr:#07050f;
   --text:#fff;--muted:#a79fc4;--accent:#a855f7;--accent-hi:#c084fc;--blue:#3b82f6;
   --line:rgba(168,85,247,.28);--glow:rgba(168,85,247,.45);--stroke:rgba(168,85,247,.22);
 }
 html[data-theme="light"]{
-  --bg:#f6f2ff;--bg2:#ebe3ff;--card:#fff;--hdr:rgba(246,242,255,.96);
+  --bg:#f6f2ff;--bg2:#ebe3ff;--card:#fff;--hdr:#f6f2ff;
   --text:#1a1233;--muted:#6b6288;--accent:#9333ea;--accent-hi:#7c3aed;
   --line:rgba(124,58,237,.22);--glow:rgba(168,85,247,.28);--stroke:rgba(124,58,237,.18);
 }
@@ -51,7 +51,7 @@ header{position:sticky;top:0;z-index:50;background:var(--hdr);border-bottom:1px 
 .arr{position:absolute;top:50%;margin-top:-34px;z-index:4;width:40px;height:40px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-size:18px;display:grid;place-items:center}
 .arr.l{left:8px}.arr.r{right:8px}
 .label{position:absolute;bottom:72px;left:50%;transform:translateX(-50%);z-index:3;font-size:12px;font-weight:800;padding:7px 16px;border-radius:99px;background:rgba(0,0,0,.55);color:#fff;border:1px solid var(--line);white-space:nowrap}
-.pause{position:absolute;right:14px;bottom:72px;z-index:4;width:34px;height:34px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-size:13px;display:grid;place-items:center}
+.pause{position:absolute;right:14px;bottom:72px;z-index:4;width:34px;height:34px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-size:11px;font-weight:800;letter-spacing:-1px;display:grid;place-items:center}
 
 /* 3D object */
 .scene{position:relative;z-index:2;perspective:900px;width:min(82vw,520px)}
@@ -62,8 +62,9 @@ header{position:sticky;top:0;z-index:50;background:var(--hdr);border-bottom:1px 
 @keyframes pop{from{opacity:0;transform:scale(.88) translateY(14px)}to{opacity:1;transform:none}}
 .frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid var(--line);
   background:linear-gradient(135deg,#2a1457,#0b0718);box-shadow:0 24px 60px var(--glow);display:grid;place-items:center}
-.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.emo{font-size:84px;filter:drop-shadow(0 10px 24px var(--glow))}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+.emo{font-size:84px;filter:drop-shadow(0 10px 24px var(--glow));position:relative;z-index:1}
+.frame.ok .emo{display:none}
 .sh{position:absolute;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--accent-hi),#5b21b6);box-shadow:0 10px 24px var(--glow);animation:fl 5s ease-in-out infinite}
 .sh.s1{top:-16px;right:-12px;transform:translateZ(60px) rotate(14deg)}
 .sh.s2{bottom:-14px;left:-12px;width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--blue),#4c1d95);transform:translateZ(80px) rotate(-12deg);animation-delay:-2s}
@@ -151,7 +152,7 @@ footer p+p{margin-top:6px;opacity:.75}
     <button class="arr r" id="next" aria-label="Вперёд">›</button>
     <div class="scene" id="scene"><div class="sway"><div id="obj"></div></div></div>
     <div class="label" id="label"></div>
-    <button class="pause" id="pause" aria-label="Пауза">⏸</button>
+    <button class="pause" id="pause" aria-label="Пауза">II</button>
   </div>
 
   <div class="info">
@@ -274,15 +275,16 @@ function show(i){
   $("#desc").textContent=s.desc;
   $("#label").textContent=s.label;
   $("#obj").innerHTML='<div class="pop"><div class="frame">'+
-    (s.img?'<img src="'+s.img+'" alt="" decoding="async" onerror="this.remove()">':'')+
-    '<span class="emo">'+s.e+'</span></div><i class="sh s1"></i><i class="sh s2"></i></div>';
+    '<span class="emo">'+s.e+'</span>'+
+    (s.img?'<img src="'+s.img+'" alt="" decoding="async" onload="this.parentNode.classList.add(\'ok\')" onerror="this.remove()">':'')+
+    '</div><i class="sh s1"></i><i class="sh s2"></i></div>';
   restart($("#ibody"));
   [...dots.children].forEach((d,k)=>d.classList.toggle("on",k===idx));
 }
 function reset(){clearInterval(timer);if(playing)timer=setInterval(()=>{if(visible)show(idx+1)},5500)}
 $("#next").onclick=()=>{show(idx+1);reset()};
 $("#prev").onclick=()=>{show(idx-1);reset()};
-$("#pause").onclick=function(){playing=!playing;this.textContent=playing?"⏸":"▶";reset()};
+$("#pause").onclick=function(){playing=!playing;this.textContent=playing?"II":"▶";reset()};
 show(0);reset();
 
 /* свайп */
