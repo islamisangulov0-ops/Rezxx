@@ -333,3 +333,27 @@ footer h4{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing
           <details><summary>Нужен ли опыт, чтобы начать?</summary><p>Нет. Курс сделан для новичков и начинается с самых первых шагов.</p></details>
           <details><summary>Как я получу курс после оплаты?</summary><p>Ты пишешь мне в Telegram, мы договариваемся об оплате, и после неё я отправляю материалы.</p></details>
           <details><summary>Как можно опла
+<style>
+#sbp,#pm{display:none!important}
+</style>
+
+<script>
+(function(){
+var M="Привет! Хочу купить курс по Playerok";
+function fix(){
+try{
+var a=document.querySelectorAll("#sbp,#pm");
+for(var i=0;i<a.length;i++){a[i].remove()}
+document.body.style.overflow="";
+var l=document.querySelectorAll('a[href*="t.me/Rezxx_x"]');
+for(var j=0;j<l.length;j++){
+l[j].href="https://t.me/Rezxx_x?text="+encodeURIComponent(M);
+l[j].target="_blank";
+l[j].rel="noopener";
+}
+}catch(e){}
+}
+fix();
+window.addEventListener("load",fix);
+})();
+</script>
