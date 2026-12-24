@@ -1,354 +1,335 @@
 <!DOCTYPE html>
 <html lang="ru" data-theme="dark">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Rezxx Academy | Курс по Playerok для новичков</title>
-<meta name="description" content="Курс по заработку на Playerok для новичков от Rezxx. 4 модуля, шаблоны и личный чат." />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Playerok с нуля — курс от Rezxx</title>
+<meta name="description" content="Курс для новичков по Playerok от Rezxx. Полный курс — 4 000 ₽.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0c0d12;--surface:#171922;--surface2:#242735;
-  --text:#f6f4ef;--muted:#9ea3b3;
-  --accent:#c4f23d;--accent-ink:#0c0d12;
-  --cream:#f4f1e8;--cream-ink:#0c0d12;--cream-muted:#5b5f6b;
-  --line:rgba(255,255,255,.13);
+  --bg:#07050f;--bg2:#0f0a1f;--card:#14102a;--hdr:rgba(7,5,15,.96);
+  --text:#fff;--muted:#a79fc4;--accent:#a855f7;--accent-hi:#c084fc;--blue:#3b82f6;
+  --line:rgba(168,85,247,.28);--glow:rgba(168,85,247,.45);--stroke:rgba(168,85,247,.22);
 }
-[data-theme="light"]{
-  --bg:#f1eee6;--surface:#ffffff;--surface2:#e6e2d6;
-  --text:#0c0d12;--muted:#5d6272;
-  --accent:#6a45ff;--accent-ink:#ffffff;
-  --cream:#12141b;--cream-ink:#f6f4ef;--cream-muted:#a4a9b6;
-  --line:rgba(0,0,0,.16);
+html[data-theme="light"]{
+  --bg:#f6f2ff;--bg2:#ebe3ff;--card:#fff;--hdr:rgba(246,242,255,.96);
+  --text:#1a1233;--muted:#6b6288;--accent:#9333ea;--accent-hi:#7c3aed;
+  --line:rgba(124,58,237,.22);--glow:rgba(168,85,247,.28);--stroke:rgba(124,58,237,.18);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
-body{font-family:'Manrope',sans-serif;background:var(--bg);color:var(--text);line-height:1.5;overflow-x:hidden;transition:background .3s,color .3s}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
-.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.u{font-family:Unbounded,Manrope,sans-serif}
 
-/* ШАПКА */
-header{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
-.top{display:flex;align-items:center;justify-content:space-between;padding:12px 0 8px;gap:8px}
-.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px;letter-spacing:-.4px;white-space:nowrap}
-.logo i{width:34px;height:34px;border-radius:10px;border:1.5px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-style:normal;font-size:17px;flex:none}
-.logo em{font-style:normal;color:var(--accent)}
-.top-r{display:flex;gap:6px;align-items:center}
-.round{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:17px}
-.cart{display:flex;align-items:center;gap:8px;height:42px;padding:0 5px 0 14px;border-radius:99px;border:1.5px solid var(--line);font-weight:800;font-size:14px;white-space:nowrap}
-.cart b{width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:15px}
-nav{display:flex;justify-content:space-between;padding:4px 0 10px}
-nav a{font-weight:700;font-size:14px;color:var(--text);padding:6px 2px;position:relative;transition:color .2s}
-nav a.on{color:var(--accent)}
+/* header */
+header{position:sticky;top:0;z-index:50;background:var(--hdr);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;max-width:1100px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.logo{font-family:Unbounded,sans-serif;font-weight:800;font-size:18px;letter-spacing:-.5px}
+.logo b{color:var(--blue)}
+.by{font-size:11px;font-weight:800;padding:4px 9px;border:1px solid var(--line);border-radius:99px;color:var(--accent-hi);font-style:italic}
+.act{display:flex;align-items:center;gap:8px}
+.ic{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:16px;display:grid;place-items:center}
+.pill{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,var(--accent),#7c3aed);color:#fff;font-weight:800;font-size:13px;padding:9px 14px;border-radius:99px;white-space:nowrap;box-shadow:0 6px 20px var(--glow)}
+.tabs{display:flex;gap:6px;padding:0 14px 10px;max-width:1100px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;font-size:13px;font-weight:600;color:var(--muted);padding:7px 14px;border-radius:99px;border:1px solid transparent}
+.tabs a:first-child{background:var(--card);border-color:var(--line);color:var(--text)}
 
-/* КНОПКИ */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 26px;border-radius:99px;font-weight:800;font-size:16px;transition:transform .2s}
-.btn:active{transform:scale(.97)}
-.btn-accent{background:var(--accent);color:var(--accent-ink)}
-.btn-dark{background:var(--cream-ink);color:var(--cream)}
-@media(hover:hover){.btn:hover{transform:translateY(-2px)}}
+/* stage */
+.stage{position:relative;overflow:hidden;min-height:430px;padding:62px 0 96px;display:flex;align-items:center;justify-content:center;touch-action:pan-y;
+  background:radial-gradient(ellipse 70% 60% at 50% 55%,var(--glow),transparent 70%),linear-gradient(180deg,var(--bg2),var(--bg))}
+.bgword{position:absolute;left:0;top:50%;margin-top:-17vw;white-space:nowrap;font-family:Unbounded,sans-serif;font-weight:800;font-size:30vw;line-height:1;
+  color:transparent;-webkit-text-stroke:1.5px var(--stroke);animation:marq 50s linear infinite;pointer-events:none;will-change:transform}
+@keyframes marq{to{transform:translateX(-50%)}}
+.chip{position:absolute;top:14px;z-index:3;font-size:12px;font-weight:800;padding:7px 13px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+.chip.l{left:14px}.chip.r{right:14px;color:var(--accent-hi)}
+.arr{position:absolute;top:50%;margin-top:-34px;z-index:4;width:40px;height:40px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-size:18px;display:grid;place-items:center}
+.arr.l{left:8px}.arr.r{right:8px}
+.label{position:absolute;bottom:72px;left:50%;transform:translateX(-50%);z-index:3;font-size:12px;font-weight:800;padding:7px 16px;border-radius:99px;background:rgba(0,0,0,.55);color:#fff;border:1px solid var(--line);white-space:nowrap}
+.pause{position:absolute;right:14px;bottom:72px;z-index:4;width:34px;height:34px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-size:13px;display:grid;place-items:center}
 
-/* СЛАЙДЕР */
-#home{padding-top:14px}
-.slider{position:relative;height:440px;border-radius:30px;overflow:hidden;touch-action:pan-y;user-select:none;
-  background:linear-gradient(165deg,var(--s1,#2a1b6e),#0b0c10 88%);transition:background .5s}
-.bgword{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;pointer-events:none;overflow:hidden}
-.row{white-space:nowrap;font-weight:800;font-size:96px;line-height:.95;letter-spacing:-3px;color:rgba(255,255,255,.08);
-  display:inline-block;width:max-content;animation:run 50s linear infinite;will-change:transform}
-.row:nth-child(even){animation-direction:reverse;animation-duration:60s}
-@keyframes run{to{transform:translateX(-50%)}}
-.chip{position:absolute;top:14px;z-index:3;display:flex;align-items:baseline;gap:6px;padding:9px 15px;border-radius:99px;background:rgba(11,12,16,.72);color:#fff;font-weight:700;font-size:14px}
-.chip b{font-size:21px;font-weight:800;color:var(--accent);letter-spacing:-.5px}
-[data-theme="light"] .chip b{color:#c4f23d}
-.chip-l{left:14px}.chip-r{right:14px}
-.stage{position:absolute;left:0;right:0;top:64px;height:290px;display:grid;place-items:center;perspective:800px;z-index:2}
-.glow{position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.25),transparent 68%)}
-.tilt{transform-style:preserve-3d;transition:transform .18s ease-out;will-change:transform}
-.obj{transform-style:preserve-3d;animation:bob 5s ease-in-out infinite;will-change:transform}
-.obj span{display:block;font-size:170px;line-height:1;filter:drop-shadow(0 26px 22px rgba(0,0,0,.45))}
-@keyframes bob{0%,100%{transform:translateY(0) rotateY(-18deg) rotateX(6deg)}50%{transform:translateY(-16px) rotateY(18deg) rotateX(-4deg)}}
-.shadow{position:absolute;bottom:18px;width:150px;height:22px;border-radius:50%;background:rgba(0,0,0,.45);filter:blur(8px);animation:sh 5s ease-in-out infinite}
-@keyframes sh{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(.8);opacity:.35}}
-.pop{animation:pop .55s cubic-bezier(.2,.9,.3,1.3)}
-@keyframes pop{from{opacity:0;transform:scale(.6) translateY(30px)}to{opacity:1;transform:none}}
-.arrow{position:absolute;top:50%;margin-top:-28px;width:50px;height:50px;border-radius:50%;background:rgba(11,12,16,.6);color:#fff;font-size:20px;display:grid;place-items:center;z-index:4}
-.a-l{left:12px}.a-r{right:12px}
-.bottom{position:absolute;left:14px;right:14px;bottom:46px;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.slabel{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 18px;border-radius:99px;background:rgba(11,12,16,.78);color:#fff;font-weight:700;font-size:14px;max-width:calc(100% - 60px)}
-.slabel span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.slabel b{background:var(--accent);color:var(--accent-ink);padding:6px 12px;border-radius:99px;font-size:13px;font-weight:800;flex:none}
-[data-theme="light"] .slabel b{background:#c4f23d;color:#0c0d12}
-.pause{width:48px;height:48px;border-radius:50%;background:rgba(11,12,16,.78);color:#fff;font-size:14px;flex:none}
+/* 3D object */
+.scene{position:relative;z-index:2;perspective:900px;width:min(80vw,500px)}
+.sway{animation:sway 7s ease-in-out infinite;transform-style:preserve-3d}
+@keyframes sway{0%,100%{transform:translateY(0) rotateY(-7deg)}50%{transform:translateY(-10px) rotateY(7deg)}}
+#obj{transform-style:preserve-3d;transition:transform .18s ease-out}
+.pop{position:relative;transform-style:preserve-3d;animation:pop .5s ease both}
+@keyframes pop{from{opacity:0;transform:scale(.88) translateY(14px)}to{opacity:1;transform:none}}
+.frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(135deg,#2a1457,#0b0718);box-shadow:0 24px 60px var(--glow);display:grid;place-items:center}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.emo{font-size:84px;filter:drop-shadow(0 10px 24px var(--glow))}
+.sh{position:absolute;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--accent-hi),#5b21b6);box-shadow:0 10px 24px var(--glow);animation:fl 5s ease-in-out infinite}
+.sh.s1{top:-16px;right:-12px;transform:translateZ(60px) rotate(14deg)}
+.sh.s2{bottom:-14px;left:-12px;width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--blue),#4c1d95);transform:translateZ(80px) rotate(-12deg);animation-delay:-2s}
+@keyframes fl{50%{margin-top:-8px}}
+.off *{animation-play-state:paused!important}
 
-/* КАРТОЧКА ПОД СЛАЙДЕРОМ */
-.info{position:relative;z-index:5;margin-top:-32px;background:var(--cream);color:var(--cream-ink);border-radius:28px;padding:20px 18px 18px;transition:opacity .18s,transform .18s}
-.info.fade{opacity:0;transform:translateY(8px)}
-.info-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
-.tag{padding:9px 14px;border-radius:99px;background:rgba(127,127,127,.2);font-weight:800;font-size:12px;letter-spacing:.8px;text-transform:uppercase;white-space:nowrap}
-.tag.dark{background:var(--cream-ink);color:var(--cream);letter-spacing:0;text-transform:none;font-size:13px}
-.info h2{font-weight:800;font-size:clamp(26px,7vw,36px);line-height:1.1;letter-spacing:-1.2px}
-.info p{color:var(--cream-muted);margin-top:8px;max-width:520px;font-size:15.5px}
-.info-bot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px}
-.price{font-weight:800;font-size:36px;letter-spacing:-1.5px;line-height:1}
-.price small{display:block;font-size:12px;font-weight:600;letter-spacing:0;color:var(--cream-muted);margin-top:4px}
-.info .btn{flex:1;max-width:210px}
-.dots{display:flex;gap:7px;margin-top:20px}
-.dots button{width:40px;height:7px;border-radius:9px;background:rgba(127,127,127,.35);transition:all .3s}
-.dots button.on{background:var(--cream-ink);width:56px}
+/* info card */
+.info{position:relative;z-index:6;max-width:540px;margin:-62px 14px 0;padding:20px;border-radius:24px;background:var(--card);border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.35),0 0 40px var(--glow)}
+@media(min-width:580px){.info{margin-left:auto;margin-right:auto}}
+.fade{animation:fd .45s ease both}
+@keyframes fd{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--accent-hi);padding:5px 11px;border:1px solid var(--line);border-radius:99px}
+.info h2{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(22px,6vw,30px);line-height:1.15;margin:12px 0 8px}
+.info p{color:var(--muted);font-size:14px}
+.buyrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.price{font-family:Unbounded,sans-serif;font-weight:800;font-size:24px}
+.price small{display:block;font-family:Manrope,sans-serif;font-weight:600;font-size:11px;color:var(--muted)}
+.dots{display:flex;justify-content:center;gap:7px;margin-top:16px}
+.dots i{width:7px;height:7px;border-radius:99px;background:var(--line);transition:.3s;cursor:pointer}
+.dots i.on{width:24px;background:var(--accent)}
 
-/* СЕКЦИИ */
-section{scroll-margin-top:110px}
-.sec{padding:64px 0 0}
-.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
-.num{width:46px;height:46px;border-radius:50%;background:var(--surface);color:var(--accent);display:grid;place-items:center;font-weight:800;flex:none}
-.sec-head h2{font-weight:800;font-size:clamp(32px,9vw,54px);letter-spacing:-2.2px;line-height:1}
-.sec-line{border:none;border-top:1px solid var(--line);margin-bottom:22px}
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
-.pill{height:46px;padding:0 22px;border-radius:99px;border:1.5px solid var(--text);font-weight:800;font-size:15px;transition:all .2s}
-.pill.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+/* sections */
+section{max-width:1100px;margin:0 auto;padding:64px 14px 0;scroll-margin-top:100px}
+.num{font-size:13px;font-weight:800;color:var(--accent-hi);letter-spacing:1px}
+h3.big{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(30px,9vw,52px);line-height:1.05;margin:6px 0 10px;letter-spacing:-1px}
+.sub{color:var(--muted);font-size:14px;max-width:520px}
+.filters{display:flex;gap:8px;margin:20px 0 16px;overflow-x:auto;scrollbar-width:none}
+.filters button{flex:none;padding:9px 18px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:13px}
+.filters button.on{background:linear-gradient(135deg,var(--accent),#7c3aed);border-color:transparent;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr)}}
+.c{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;display:flex;flex-direction:column}
+.c[hidden]{display:none}
+.cm{height:96px;border-radius:14px;background:linear-gradient(135deg,#2a1457,#0b0718);display:grid;place-items:center;font-size:44px;position:relative;overflow:hidden}
+.cm em{position:absolute;top:8px;left:10px;font-style:normal;font-size:11px;font-weight:800;color:var(--accent-hi)}
+.c h4{font-size:14px;font-weight:800;margin:10px 0 2px;padding-right:34px;line-height:1.25}
+.c .k{font-size:11px;color:var(--muted);font-weight:600}
+.plus{position:absolute;right:10px;bottom:10px;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#7c3aed);color:#fff;font-size:20px;line-height:1;display:grid;place-items:center;transition:transform .3s}
+.c.open .plus{transform:rotate(45deg)}
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.more>div{overflow:hidden}
+.c.open .more{grid-template-rows:1fr}
+.more p{font-size:12.5px;color:var(--muted);padding:8px 38px 4px 0}
 
-.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;align-items:start}
-.pcard{background:var(--surface);border-radius:22px;overflow:hidden;opacity:0;transform:translateY(24px);animation:up .5s forwards}
-@keyframes up{to{opacity:1;transform:none}}
-.pimg{height:150px;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(145deg,var(--g1),var(--g2))}
-.pimg small{position:absolute;right:-4px;bottom:-24px;font-weight:800;font-size:100px;color:rgba(255,255,255,.13);line-height:1;letter-spacing:-4px}
-.pimg span{position:relative;font-size:70px;filter:drop-shadow(0 12px 10px rgba(0,0,0,.4))}
-.pbody{padding:14px 13px 13px}
-.pbody h3{font-weight:800;font-size:17px;line-height:1.15;letter-spacing:-.5px}
-.pbody p{color:var(--muted);font-size:14px;margin-top:8px}
-.more{display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
-.more li{list-style:none;font-size:13.5px;margin-bottom:7px;display:flex;gap:8px}
-.more li::before{content:"✔";color:var(--accent);font-weight:800}
-.pcard.open .more{display:block}
-.pfoot{display:flex;align-items:center;justify-content:space-between;margin-top:16px}
-.plabel{color:var(--accent);font-weight:800;font-size:16px;letter-spacing:-.3px}
-.plus{width:42px;height:42px;border-radius:50%;background:var(--surface2);font-size:22px;display:grid;place-items:center;transition:transform .25s,background .25s}
-.pcard.open .plus{transform:rotate(45deg);background:var(--accent);color:var(--accent-ink)}
+.tar{margin-top:20px;max-width:480px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:24px;box-shadow:0 0 50px var(--glow)}
+.tar .price{font-size:38px;margin:6px 0 14px}
+.tar ul{list-style:none;display:grid;gap:10px;margin-bottom:20px}
+.tar li{font-size:14px;padding-left:26px;position:relative}
+.tar li:before{content:"✓";position:absolute;left:0;color:var(--accent-hi);font-weight:800}
+.tar .pill{width:100%;justify-content:center;padding:14px;font-size:15px}
+.steps{display:grid;gap:12px;margin-top:20px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.st{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.st b{display:block;font-family:Unbounded,sans-serif;font-size:26px;color:var(--accent-hi);margin-bottom:4px}
+.st span{font-size:14px;color:var(--muted)}
+.contact{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:24px;text-align:center}
+.contact .pill{margin-top:14px;padding:13px 22px}
+footer{max-width:1100px;margin:0 auto;padding:44px 14px 40px;text-align:center;color:var(--muted);font-size:12px}
+footer p+p{margin-top:6px;opacity:.75}
 
-/* ТАРИФ */
-.tariff{background:var(--cream);color:var(--cream-ink);border-radius:30px;padding:28px 20px;max-width:560px;position:relative;overflow:hidden}
-.tariff::after{content:"₽";position:absolute;right:-10px;top:-40px;font-weight:800;font-size:220px;color:rgba(127,127,127,.13);line-height:1;pointer-events:none}
-.tariff h3{font-weight:800;font-size:26px;letter-spacing:-1px;margin-top:14px}
-.tariff .big{font-weight:800;font-size:clamp(50px,14vw,72px);letter-spacing:-3px;margin:12px 0 2px;line-height:1}
-.tariff .note{color:var(--cream-muted);font-size:14px}
-.tariff ul{list-style:none;margin:22px 0 24px}
-.tariff li{display:flex;gap:10px;margin-bottom:12px;font-weight:600;align-items:flex-start}
-.tariff li::before{content:"✔";color:var(--accent);font-weight:800;background:var(--cream-ink);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;flex:none;margin-top:1px}
-.tariff .btn{width:100%}
-
-/* ШАГИ */
-.steps{display:grid;grid-template-columns:1fr;gap:12px}
-.step{background:var(--surface);border-radius:22px;padding:20px}
-.step b{font-size:40px;color:var(--accent);letter-spacing:-2px;line-height:1}
-.step h3{font-size:18px;margin:10px 0 6px;letter-spacing:-.4px}
-.step p{color:var(--muted);font-size:14.5px}
-
-/* КОНТАКТ */
-.contact{background:var(--surface);border-radius:30px;padding:30px 20px;margin-top:64px}
-.contact h2{font-weight:800;font-size:clamp(30px,9vw,56px);letter-spacing:-2px;line-height:1.05}
-.contact p{color:var(--muted);margin:12px 0 22px}
-footer{padding:36px 0 34px;color:var(--muted);font-size:14px;text-align:center}
-
-.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
-.reveal.in{opacity:1;transform:none}
-
-@media(min-width:700px){
-  .steps{grid-template-columns:repeat(3,1fr)}
-  .slider{height:520px}
-  .stage{top:80px;height:330px}
-  .obj span{font-size:210px}
-  .row{font-size:150px}
-  .bottom{bottom:50px}
-}
-@media(min-width:900px){
-  .cards{grid-template-columns:repeat(4,1fr)}
-  .pimg{height:170px}
-}
-@media(max-width:899px){
-  .cards .pcard:last-child:nth-child(odd){grid-column:1/-1}
-}
-@media(prefers-reduced-motion:reduce){
-  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}
-  .reveal,.pcard{opacity:1;transform:none}
-}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="wrap">
-    <div class="top">
-      <a href="#home" class="logo"><i>R</i><span>Rezxx <em>Academy</em></span></a>
-      <div class="top-r">
-        <button class="round" id="theme" aria-label="Сменить тему">🌗</button>
-        <a class="cart" data-tg href="https://t.me/Rezxx_x" target="_blank" rel="noopener">Купить <b>→</b></a>
-      </div>
+  <div class="top">
+    <div class="brand"><span class="logo">Player<b>ok</b></span><span class="by">by Rezxx</span></div>
+    <div class="act">
+      <button class="ic" id="theme" aria-label="Тема">🌗</button>
+      <a class="pill" data-tg href="https://t.me/Rezxx_x" target="_blank" rel="noopener">Купить ↗</a>
     </div>
-    <nav id="nav">
-      <a href="#home" class="on">Главная</a>
-      <a href="#program">Программа</a>
-      <a href="#pricing">Тариф</a>
-      <a href="#contact">Связь</a>
-    </nav>
   </div>
+  <nav class="tabs">
+    <a href="#home">Главная</a><a href="#program">Программа</a><a href="#tariff">Тариф</a><a href="#contact">Связь</a>
+  </nav>
 </header>
 
-<main class="wrap">
+<main id="home">
+  <div class="stage" id="stage">
+    <div class="bgword" id="bgword"></div>
+    <div class="chip l">4 модуля</div>
+    <div class="chip r">всего 4 000 ₽</div>
+    <button class="arr l" id="prev" aria-label="Назад">‹</button>
+    <button class="arr r" id="next" aria-label="Вперёд">›</button>
+    <div class="scene" id="scene"><div class="sway"><div id="obj"></div></div></div>
+    <div class="label" id="label"></div>
+    <button class="pause" id="pause" aria-label="Пауза">⏸</button>
+  </div>
 
-  <section id="home">
-    <div class="slider" id="slider">
-      <div class="bgword" id="bgword"></div>
-      <div class="chip chip-l"><b>4</b> модуля</div>
-      <div class="chip chip-r">всего <b>4 000 ₽</b></div>
-      <button class="arrow a-l" id="prev" aria-label="Назад">←</button>
-      <button class="arrow a-r" id="next" aria-label="Вперёд">→</button>
-      <div class="stage">
-        <div class="glow"></div>
-        <div class="tilt" id="tilt"><div class="obj"><span id="emoji" class="pop">🎮</span></div></div>
-        <div class="shadow"></div>
-      </div>
-      <div class="bottom">
-        <div class="slabel"><span id="sname">Курс по Playerok</span><b id="snum">2026</b></div>
-        <button class="pause" id="pause" aria-label="Пауза">❚❚</button>
-      </div>
+  <div class="info">
+    <div id="ibody">
+      <span class="tag" id="tag"></span>
+      <h2 id="title"></h2>
+      <p id="desc"></p>
     </div>
-
-    <div class="info" id="info">
-      <div class="info-top">
-        <span class="tag" id="itag">Курс · 2026</span>
-        <span class="tag dark" id="inum">4 модуля</span>
-      </div>
-      <h2 id="ititle">Заработок на Playerok с нуля</h2>
-      <p id="idesc">Пошаговый курс для новичков: оформление, поиск товара, безопасные сделки и рост. Работаем по правилам площадки.</p>
-      <div class="info-bot">
-        <div class="price">4 000 ₽<small>весь курс</small></div>
-        <a class="btn btn-dark" data-tg href="https://t.me/Rezxx_x" target="_blank" rel="noopener">Купить <span>+</span></a>
-      </div>
-      <div class="dots" id="dots"></div>
+    <div class="buyrow">
+      <div class="price">4 000 ₽<small>полный курс</small></div>
+      <a class="pill" data-tg href="https://t.me/Rezxx_x" target="_blank" rel="noopener">Купить +</a>
     </div>
-  </section>
-
-  <section id="program" class="sec">
-    <div class="sec-head reveal"><span class="num">01</span><h2>Программа</h2></div>
-    <hr class="sec-line">
-    <div class="filters reveal" id="filters">
-      <button class="pill on" data-f="all">Все</button>
-      <button class="pill" data-f="mod">Модули</button>
-      <button class="pill" data-f="bonus">Бонусы</button>
-    </div>
-    <div class="cards" id="cards"></div>
-  </section>
-
-  <section id="pricing" class="sec">
-    <div class="sec-head reveal"><span class="num">02</span><h2>Тариф</h2></div>
-    <hr class="sec-line">
-    <div class="tariff reveal">
-      <span class="tag">Полный доступ</span>
-      <h3>Курс + личный чат</h3>
-      <div class="big">4 000 ₽</div>
-      <div class="note">Единоразовый платёж</div>
-      <ul>
-        <li>Все 4 модуля обучения</li>
-        <li>Шаблоны описаний и текстов для общения</li>
-        <li>Чек-лист безопасных сделок</li>
-        <li>Личный чат со мной в Telegram</li>
-        <li>Разбор твоих вопросов и ситуаций</li>
-      </ul>
-      <a class="btn btn-dark" data-tg href="https://t.me/Rezxx_x" target="_blank" rel="noopener">Купить в Telegram <span>+</span></a>
-    </div>
-  </section>
-
-  <section id="how" class="sec">
-    <div class="sec-head reveal"><span class="num">03</span><h2>Как купить</h2></div>
-    <hr class="sec-line">
-    <div class="steps">
-      <div class="step reveal"><b>01</b><h3>Нажми «Купить»</h3><p>Откроется мой Telegram с готовым сообщением.</p></div>
-      <div class="step reveal"><b>02</b><h3>Напиши мне</h3><p>Отвечу и договоримся об оплате в чате.</p></div>
-      <div class="step reveal"><b>03</b><h3>Получи доступ</h3><p>Материалы курса и личный чат со мной.</p></div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="contact reveal">
-      <h2>Остались вопросы?</h2>
-      <p>Напиши мне в Telegram, отвечу лично.</p>
-      <a class="btn btn-accent" data-tg href="https://t.me/Rezxx_x" target="_blank" rel="noopener">Написать @Rezxx_x →</a>
-    </div>
-  </section>
-
+    <div class="dots" id="dots"></div>
+  </div>
 </main>
 
-<footer>© <span id="year">2026</span> Rezxx. Все права защищены.</footer>
+<section id="program">
+  <div class="num">01</div>
+  <h3 class="big">Программа</h3>
+  <p class="sub">Курс для тех, кто начинает с нуля. Нажми «+», чтобы раскрыть карточку.</p>
+  <div class="filters" id="filters">
+    <button class="on" data-f="all">Все</button>
+    <button data-f="m">Модули</button>
+    <button data-f="b">Бонусы</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="tariff">
+  <div class="num">02</div>
+  <h3 class="big">Тариф</h3>
+  <div class="tar">
+    <span class="tag">Полный курс</span>
+    <div class="price">4 000 ₽</div>
+    <ul>
+      <li>Все 4 модуля курса</li>
+      <li>3 бонуса: шаблоны, чек-лист, разбор ошибок</li>
+      <li>Пошаговые материалы для новичков</li>
+    </ul>
+    <a class="pill" data-tg href="https://t.me/Rezxx_x" target="_blank" rel="noopener">Купить в Telegram ↗</a>
+  </div>
+</section>
+
+<section id="how">
+  <div class="num">03</div>
+  <h3 class="big">Как купить</h3>
+  <div class="steps">
+    <div class="st"><b>1</b><span>Нажми «Купить» на сайте.</span></div>
+    <div class="st"><b>2</b><span>Напиши мне в Telegram @Rezxx_x.</span></div>
+    <div class="st"><b>3</b><span>Договариваемся об оплате и я отправляю материалы.</span></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="num">04</div>
+  <h3 class="big">Связь</h3>
+  <div class="contact">
+    <p class="sub" style="margin:0 auto">Остались вопросы? Пиши напрямую в Telegram.</p>
+    <a class="pill" data-tg href="https://t.me/Rezxx_x" target="_blank" rel="noopener">@Rezxx_x ↗</a>
+  </div>
+</section>
+
+<footer>
+  <p>© <span id="year">2026</span> Rezxx. Все права защищены.</p>
+  <p>Сайт не является официальным сайтом Playerok.</p>
+</footer>
 
 <script>
-/* ====== TELEGRAM ====== */
-const TG = "https://t.me/Rezxx_x";
-const MSG = "Привет! Хочу купить курс по Playerok";
-/* ====================== */
-document.querySelectorAll('[data-tg]').forEach(a => a.href = TG + "?text=" + encodeURIComponent(MSG));
-document.getElementById('year').textContent = new Date().getFullYear();
+const TG="https://t.me/Rezxx_x", MSG="Привет! Хочу купить курс по Playerok";
 
-/* Тема */
-const root = document.documentElement;
-try { const t = localStorage.getItem('rz-theme'); if (t) root.dataset.theme = t; } catch(e){}
-document.getElementById('theme').onclick = () => {
-  const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  root.dataset.theme = t;
-  try { localStorage.setItem('rz-theme', t); } catch(e){}
+/* ===== ФОТО: впиши сюда имена файлов (пустая строка = эмодзи) ===== */
+const PHOTOS={
+  p1:"b27ec8a5-a0f0-46dc-b7d8-58e8c1c27c05.png",
+  p2:"ab6cb861-f71c-4244-a48a-53f5e78fd431.png",
+  p3:"",
+  p4:""
 };
 
-/* ===== СЛАЙДЕР ===== */
-const slides = [
-  {w:'PLAYEROK', e:'🎮', name:'Курс по Playerok', num:'2026', tag:'Курс · 2026', badge:'4 модуля', t:'Заработок на Playerok с нуля', d:'Пошаговый курс для новичков: оформление, поиск товара, безопасные сделки и рост. Работаем по правилам площадки.', c:'#3a22a8', cap:'весь курс'},
-  {w:'START', e:'🛡️', name:'Оформление и доверие', num:'01', tag:'Основы', badge:'Модуль 01', t:'Оформление и доверие', d:'Как упаковать профиль, написать описания и вести диалог, чтобы покупатели выбирали именно тебя.', c:'#4b2fd1', cap:'весь курс'},
-  {w:'SEARCH', e:'🔎', name:'Поиск товара', num:'02', tag:'Практика', badge:'Модуль 02', t:'Поиск товара', d:'Где искать выгодные предложения, как считать маржу и выбирать нишу для старта.', c:'#0b7f93', cap:'весь курс'},
-  {w:'SAFE', e:'🔒', name:'Безопасность сделок', num:'03', tag:'Основы', badge:'Модуль 03', t:'Безопасность сделок', d:'Правила площадки, типичные ошибки новичков и защита от недобросовестных покупателей.', c:'#b0433a', cap:'весь курс'},
-  {w:'GROW', e:'🚀', name:'Рост и масштабирование', num:'04', tag:'Рост', badge:'Модуль 04', t:'Рост и масштабирование', d:'Как увеличивать количество заказов, экономить время и выстроить стабильную работу.', c:'#6b7f10', cap:'весь курс'}
+const slides=[
+ {w:"PLAYEROK ",tag:"Курс для новичков",title:"Освой Playerok с нуля",desc:"Пошаговый курс, который поможет начать зарабатывать и развиваться на Playerok.",label:"Освой с нуля",e:"💻",img:PHOTOS.p1},
+ {w:"СТАРТ ",tag:"Обучение",title:"Обучение с нуля",desc:"Все материалы собраны по порядку: от первых шагов до первых продаж.",label:"Обучение с нуля",e:"🎓",img:PHOTOS.p2},
+ {w:"ПРОДАЖИ ",tag:"Практика",title:"Секреты продаж",desc:"Как оформлять лоты и общаться с покупателями, чтобы сделки закрывались.",label:"Секреты продаж",e:"🎮",img:PHOTOS.p3},
+ {w:"БОНУСЫ ",tag:"В подарок",title:"3 бонуса к курсу",desc:"Шаблоны описаний, чек-лист запуска и разбор частых ошибок.",label:"Бонусы",e:"🎁",img:PHOTOS.p4}
 ];
-const $ = id => document.getElementById(id);
-const slider = $('slider'), info = $('info'), emoji = $('emoji');
-let cur = 0, paused = false, visible = true;
+const items=[
+ {k:"m",n:"01",t:"Старт на Playerok",e:"🚀",d:"Регистрация, настройка профиля, знакомство с площадкой и её правилами."},
+ {k:"m",n:"02",t:"Выбор ниши",e:"🎯",d:"Как искать, что продавать, и как оценить спрос и конкуренцию."},
+ {k:"m",n:"03",t:"Оформление лотов",e:"🛍️",d:"Название, описание и цена так, чтобы лот замечали."},
+ {k:"m",n:"04",t:"Продажи и общение",e:"💬",d:"Как отвечать покупателям, вести сделку и получать хорошие отзывы."},
+ {k:"b",n:"B1",t:"Шаблоны описаний",e:"📝",d:"Готовые шаблоны, которые можно взять за основу и подстроить под себя."},
+ {k:"b",n:"B2",t:"Чек-лист запуска",e:"✅",d:"Короткий список шагов, чтобы ничего не забыть перед первым лотом."},
+ {k:"b",n:"B3",t:"Частые ошибки",e:"⚠️",d:"Разбор типичных ошибок новичков и как их избежать."}
+];
 
-$('dots').innerHTML = slides.map((_, i) => `<button aria-label="Слайд ${i+1}" data-i="${i}"></button>`).join('');
-const dotEls = [...$('dots').children];
+const $=s=>document.querySelector(s);
+const restart=el=>{el.classList.remove("fade");void el.offsetWidth;el.classList.add("fade")};
 
-function renderWord(w){
-  const line = (w + ' ').repeat(8);
-  $('bgword').innerHTML = [0,1,2,3,4].map(() => `<div class="row">${line}</div>`).join('');
+/* ссылки на Telegram */
+document.querySelectorAll("[data-tg]").forEach(a=>a.href=TG+"?text="+encodeURIComponent(MSG));
+$("#year").textContent=new Date().getFullYear();
+
+/* тема */
+const root=document.documentElement;
+try{const t=localStorage.getItem("rz-theme");if(t)root.dataset.theme=t}catch(e){}
+$("#theme").onclick=()=>{
+  const n=root.dataset.theme==="dark"?"light":"dark";
+  root.dataset.theme=n;try{localStorage.setItem("rz-theme",n)}catch(e){}
+};
+
+/* слайдер */
+let idx=0,playing=true,visible=true,timer=null;
+const dots=$("#dots");
+slides.forEach((_,i)=>{const d=document.createElement("i");d.onclick=()=>{show(i);reset()};dots.appendChild(d)});
+function show(i){
+  idx=(i+slides.length)%slides.length;
+  const s=slides[idx];
+  $("#bgword").textContent=s.w.repeat(8);
+  $("#tag").textContent=s.tag;
+  $("#title").textContent=s.title;
+  $("#desc").textContent=s.desc;
+  $("#label").textContent=s.label;
+  $("#obj").innerHTML='<div class="pop"><div class="frame">'+
+    (s.img?'<img src="'+s.img+'" alt="" decoding="async" onerror="this.remove()">':'')+
+    '<span class="emo">'+s.e+'</span></div><i class="sh s1"></i><i class="sh s2"></i></div>';
+  restart($("#ibody"));
+  [...dots.children].forEach((d,k)=>d.classList.toggle("on",k===idx));
 }
-function apply(i){
-  const s = slides[i];
-  slider.style.setProperty('--s1', s.c);
-  renderWord(s.w);
-  emoji.textContent = s.e;
-  $('sname').textContent = s.name;
-  $('snum').textContent = s.num;
-  $('itag').textContent = s.tag;
-  $('inum').textContent = s.badge;
-  $('ititle').textContent = s.t;
-  $('idesc').textContent = s.d;
-  dotEls.forEach((d, k) => d.classList.toggle('on', k === i));
-  emoji.classList.remove('pop'); void emoji.offsetWidth; emoji.classList.add('pop');
-  info.classList.remove('fade');
-}
-function go(i){
-  cur = (i + slides.length) % slides.length;
-  info.classList.add('fade');
-  setTimeout(() => apply(cur), 180);
-}
-apply(0);
-$('next').onclick = () => go(cur + 1);
-$('prev').onclick = () => go(cur - 1);
-dotEls.forEach(d => d.onclick = () => go(+d.dataset.i));
-$('pause').onclick = e => { paused = !paused; e.currentTarget.textContent = paused ? '▶' : '❚❚'; };
-setInterval(() => { if (!paused && visible && !document.hidden) go(cur + 1); }, 5500);
-new IntersectionObserver(es => visible = es[0].isIntersecting).observe(slider);
+function reset(){clearInterval(timer);if(playing)timer=setInterval(()=>{if(visible)show(idx+1)},5500)}
+$("#next").onclick=()=>{show(idx+1);reset()};
+$("#prev").onclick=()=>{show(idx-1);reset()};
+$("#pause").onclick=function(){playing=!playing;this.textContent=playing?"⏸":"▶";reset()};
+show(0);reset();
 
 /* свайп */
-let sx = null;
-slider.addEventListener('pointerdown', e => sx = e.clientX);
-slider.addEventListener('pointerup', e => {
-  if (sx === null) 
+const stage=$("#stage");let sx=0;
+stage.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});
+stage.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50){show(idx+(dx<0?1:-1));reset()}},{passive:true});
+
+/* 3D-наклон (только transform) */
+const scene=$("#scene"),obj=$("#obj");let raf=0,rx=0,ry=0;
+const apply=()=>{obj.style.transform="rotateX("+rx+"deg) rotateY("+ry+"deg)";raf=0};
+scene.addEventListener("pointermove",e=>{
+  const r=scene.getBoundingClientRect();
+  ry=((e.clientX-r.left)/r.width-.5)*26;
+  rx=-((e.clientY-r.top)/r.height-.5)*20;
+  if(!raf)raf=requestAnimationFrame(apply);
+});
+["pointerleave","pointerup","pointercancel"].forEach(ev=>scene.addEventListener(ev,()=>{rx=0;ry=0;if(!raf)raf=requestAnimationFrame(apply)}));
+
+/* пауза анимаций вне экрана */
+if("IntersectionObserver" in window){
+  new IntersectionObserver(en=>{visible=en[0].isIntersecting;stage.classList.toggle("off",!visible)},{threshold:.05}).observe(stage);
+}
+
+/* карточки программы */
+const grid=$("#grid");
+items.forEach(it=>{
+  const c=document.createElement("div");
+  c.className="c";c.dataset.k=it.k;
+  c.innerHTML='<div class="cm"><em>'+it.n+'</em>'+it.e+'</div>'+
+    '<h4>'+it.t+'</h4><div class="k">'+(it.k==="m"?"Модуль":"Бонус")+'</div>'+
+    '<div class="more"><div><p>'+it.d+'</p></div></div>'+
+    '<button class="plus" aria-label="Открыть" aria-expanded="false">+</button>';
+  c.querySelector(".plus").onclick=function(){
+    const o=c.classList.toggle("open");this.setAttribute("aria-expanded",o);
+  };
+  grid.appendChild(c);
+});
+$("#filters").onclick=e=>{
+  const b=e.target.closest("button");if(!b)return;
+  document.querySelectorAll("#filters button").forEach(x=>x.classList.toggle("on",x===b));
+  const f=b.dataset.f;
+  grid.querySelectorAll(".c").forEach(c=>c.hidden=!(f==="all"||c.dataset.k===f));
+};
+
+/* подгрузка остальных фото после загрузки страницы */
+window.addEventListener("load",()=>{slides.forEach(s=>{if(s.img){const i=new Image();i.src=s.img}})});
+</script>
+</body>
+</html>
