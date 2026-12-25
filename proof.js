@@ -23,3 +23,16 @@ if(w){var d=document.createElement('div');d.className='pfx';d.innerHTML='<div><b
 var c=document.querySelector('footer .col:last-child');
 if(c){var a=document.createElement('a');a.href=U;a.target='_blank';a.rel='noopener';a.textContent='Пруфы и отзывы';c.appendChild(a)}
 })();
+(function(){
+var IMG2='ИМЯ_ФАЙЛА.jpg';
+var st=document.createElement('style');
+st.textContent='.sx{margin-top:14px;border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:14px;display:grid;gap:14px}@media(min-width:860px){.sx{grid-template-columns:1fr 1fr;align-items:center}}.sx img{width:100%;border-radius:12px}.sx .sn{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden}.sx .sn div{padding:16px 12px;text-align:center;border-right:1px solid var(--line)}.sx .sn div:last-child{border-right:0}.sx .sn b{display:block;font-size:22px;font-weight:600}.sx .sn span{font-size:11.5px;color:var(--muted)}.sx .tt{font-size:12px;color:var(--muted);margin-top:10px}';
+document.head.appendChild(st);
+var w=document.querySelector('#proof .wrap');
+if(w){
+ var d=document.createElement('div');d.className='sx';
+ d.innerHTML='<div><img src="'+encodeURI(IMG2)+'" alt="Статистика продаж" loading="lazy" decoding="async" onerror="this.remove()"><div class="tt">Статистика за всё время</div></div><div class="sn"><div><b>1 732</b><span>заказа</span></div><div><b>311 560 ₽</b><span>подтверждённые продажи</span></div></div>';
+ var p=w.querySelector('.pfx');
+ if(p)w.insertBefore(d,p);else w.appendChild(d);
+}
+})();
