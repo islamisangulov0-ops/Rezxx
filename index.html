@@ -637,3 +637,106 @@ if(!on){it.className="it on";this.querySelector("i").textContent="×"}
 }
 }catch(e){}
   </script>
+<script>
+(function(){
+var R=false;
+try{R=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches}catch(e){}
+
+try{
+var CSS="::selection{background:rgba(167,139,250,.35);color:#fff}"
++"html{scroll-behavior:smooth;scroll-padding-top:84px}"
++"#rzbar{position:fixed;left:0;top:0;height:3px;width:100%;z-index:10000;background:linear-gradient(90deg,#a78bfa,#60a5fa);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}"
++".rzbg{position:fixed;z-index:-1;pointer-events:none;border-radius:50%;width:70vmax;height:70vmax;background:radial-gradient(circle,rgba(124,92,255,.22),rgba(124,92,255,0) 65%)}"
++".rzbg.a{left:-30vmax;top:-25vmax}"
++".rzbg.b{right:-35vmax;top:35vh;background:radial-gradient(circle,rgba(59,130,246,.16),rgba(59,130,246,0) 65%)}"
++".c3 .cr{transition:transform .25s ease,border-color .25s ease}"
++".c3 .cr:active{transform:scale(.985)}"
++".rzg{position:relative}"
++".rzg::after{content:'';position:absolute;left:0;top:0;right:0;bottom:0;border-radius:inherit;box-shadow:0 0 26px rgba(167,139,250,.6);opacity:0;pointer-events:none}"
++"@media(hover:hover){.c3 .cr:hover{transform:translateY(-4px);border-color:rgba(167,139,250,.5)}.c3 .cr img{transition:transform .5s ease}.c3 .cr:hover img{transform:scale(1.04)}}"
++"@media(prefers-reduced-motion:no-preference){"
++"@keyframes rzd1{from{transform:translate3d(0,0,0)}to{transform:translate3d(18vmax,12vmax,0)}}"
++"@keyframes rzd2{from{transform:translate3d(0,0,0)}to{transform:translate3d(-16vmax,-10vmax,0)}}"
++".rzbg.a{animation:rzd1 22s ease-in-out infinite alternate}"
++".rzbg.b{animation:rzd2 26s ease-in-out infinite alternate}"
++"@keyframes rzp{0%,100%{opacity:0}50%{opacity:1}}"
++".rzg::after{animation:rzp 2.8s ease-in-out infinite}"
++"@keyframes rzin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}"
++".c3 .cr{animation:rzin .55s ease backwards}"
++".c3 .cr:nth-child(2){animation-delay:.06s}.c3 .cr:nth-child(3){animation-delay:.12s}.c3 .cr:nth-child(4){animation-delay:.18s}.c3 .cr:nth-child(5){animation-delay:.24s}.c3 .cr:nth-child(6){animation-delay:.3s}.c3 .cr:nth-child(7){animation-delay:.36s}"
++".rzh{opacity:0;transform:translateY(26px)}"
++".rzh,.rzs{transition:opacity .7s ease,transform .7s ease}"
++".rzs{opacity:1;transform:none}"
++"@keyframes rzt{to{background-position:100% 0}}"
++".rzgr{background-image:linear-gradient(90deg,#a78bfa,#60a5fa,#a78bfa,#60a5fa)!important;background-size:300% 100%!important;animation:rzt 7s linear infinite}"
++"}";
+var st=document.createElement("style");st.textContent=CSS;document.head.appendChild(st);
+}catch(e){}
+
+/* светящиеся пятна на фоне */
+try{
+var a=document.createElement("div");a.className="rzbg a";
+var b=document.createElement("div");b.className="rzbg b";
+document.body.appendChild(a);document.body.appendChild(b);
+}catch(e){}
+
+/* полоса прокрутки сверху */
+try{
+var bar=document.createElement("div");bar.id="rzbar";document.body.appendChild(bar);
+var tk=0;
+var upd=function(){tk=0;var h=document.documentElement.scrollHeight-window.innerHeight;bar.style.transform="scaleX("+(h>0?Math.min(1,window.pageYOffset/h):0)+")"};
+window.addEventListener("scroll",function(){if(!tk){tk=1;requestAnimationFrame(upd)}},{passive:true});
+upd();
+}catch(e){}
+
+/* мягкое свечение на белых кнопках */
+try{
+var L=document.querySelectorAll("a[data-tg]");
+for(var i=0;i<L.length;i++){
+var c=getComputedStyle(L[i]).backgroundColor.match(/[\d.]+/g);
+if(c&&c.length>=3&&(+c[0]+ +c[1]+ +c[2])>600&&(c.length<4||+c[3]>.5)){L[i].classList.add("rzg")}
+}
+}catch(e){}
+
+/* переливающееся слово в заголовке */
+try{
+var h1=document.querySelector("h1");
+if(h1){
+var ch=h1.querySelectorAll("*");
+for(var j=0;j<ch.length;j++){
+var cs=getComputedStyle(ch[j]);
+if((cs.webkitBackgroundClip||cs.backgroundClip)==="text"){ch[j].classList.add("rzgr")}
+}
+}
+}catch(e){}
+
+/* плавное появление блоков при прокрутке */
+try{
+if(!R&&"IntersectionObserver" in window){
+var io=new IntersectionObserver(function(es){
+for(var k=0;k<es.length;k++){
+if(es[k].isIntersecting){
+es[k].target.classList.remove("rzh");
+es[k].target.classList.add("rzs");
+io.unobserve(es[k].target);
+}
+}
+},{threshold:.08});
+var first=document.querySelector("section");
+var T=document.querySelectorAll("section > *");
+for(var m=0;m<T.length;m++){
+var el=T[m];
+if(el.tagName==="SCRIPT"||el.tagName==="STYLE")continue;
+if(el.classList.contains("rv"))continue;
+if(first&&first.contains(el))continue;
+if(el.querySelector("h1,canvas"))continue;
+if(el.closest("header,footer"))continue;
+if(el.getBoundingClientRect().top>window.innerHeight*0.95){
+el.classList.add("rzh");
+io.observe(el);
+}
+}
+}
+}catch(e){}
+})();
+  </script>
