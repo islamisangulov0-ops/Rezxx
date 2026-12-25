@@ -13,3 +13,13 @@ s.innerHTML='<div class="wrap"><span class="eyebrow">Отзывы и профи�
 var p=document.getElementById('program');
 if(p)p.parentNode.insertBefore(s,p);
 })();
+(function(){
+var U='https://t.me/gartsc';
+var st=document.createElement('style');
+st.textContent='.pfx{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px;padding:18px;border:1px solid var(--line2);border-radius:18px;background:radial-gradient(ellipse 70% 100% at 0 0,rgba(124,58,237,.22),transparent 70%),var(--panel)}.pfx b{display:block;font-size:16px}.pfx span{font-size:13px;color:var(--muted)}.pfx .btn{flex:none}';
+document.head.appendChild(st);
+var w=document.querySelector('#proof .wrap');
+if(w){var d=document.createElement('div');d.className='pfx';d.innerHTML='<div><b>Пруфы и отзывы</b><span>Скриншоты и отзывы в Telegram</span></div><a class="btn w sm" href="'+U+'" target="_blank" rel="noopener">Открыть ↗</a>';w.appendChild(d)}
+var c=document.querySelector('footer .col:last-child');
+if(c){var a=document.createElement('a');a.href=U;a.target='_blank';a.rel='noopener';a.textContent='Пруфы и отзывы';c.appendChild(a)}
+})();
