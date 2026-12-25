@@ -36,3 +36,13 @@ if(w){
  if(p)w.insertBefore(d,p);else w.appendChild(d);
 }
 })();
+(function(){
+var U='https://t.me/Rezxx_ru';
+var st=document.createElement('style');
+st.textContent='.ch{display:flex;flex-direction:column;gap:16px;padding:24px 20px;border:1px solid var(--line2);border-radius:22px;background:radial-gradient(ellipse 70% 100% at 100% 0,rgba(96,165,250,.2),transparent 70%),var(--panel)}@media(min-width:760px){.ch{flex-direction:row;align-items:center;justify-content:space-between;padding:28px}}.ch h2{font-size:clamp(22px,5.4vw,30px);margin:12px 0 8px}.ch p{color:var(--muted);font-size:14.5px;max-width:520px}.ch .btn{flex:none}';
+document.head.appendChild(st);
+var f=document.getElementById('faq');
+if(f){var s=document.createElement('section');s.innerHTML='<div class="wrap"><div class="ch"><div><span class="eyebrow">Telegram-канал</span><h2>Подписывайся на <span class="grad">Rezxx</span></h2><p>Выкладываю полезную информацию про Playerok: разборы, советы и новости.</p></div><a class="btn w" href="'+U+'" target="_blank" rel="noopener">Подписаться →</a></div></div>';f.parentNode.insertBefore(s,f)}
+var c=document.querySelector('footer .col:last-child');
+if(c){var a=document.createElement('a');a.href=U;a.target='_blank';a.rel='noopener';a.textContent='Telegram-канал';c.appendChild(a)}
+})();
