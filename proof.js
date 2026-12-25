@@ -1,0 +1,15 @@
+(function(){
+var IMG='proof_profile.png';
+var PROFILE='';
+var css=document.createElement('style');
+css.textContent='.pf{display:grid;gap:14px;margin-top:26px}@media(min-width:860px){.pf{grid-template-columns:1.1fr .9fr}}.pfc{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:14px;overflow:hidden}.pfc img{width:100%;border-radius:12px}.pfc .cp{font-size:12px;color:var(--muted);padding:10px 4px 2px}.pfs{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px;border:1px solid var(--line);border-radius:12px;overflow:hidden}.pfs div{padding:12px 8px;text-align:center;border-right:1px solid var(--line)}.pfs div:last-child{border-right:0}.pfs b{display:block;font-size:19px;font-weight:600}.pfs span{font-size:11px;color:var(--muted)}.pfl{border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:hidden}.pfl div{padding:16px 18px;border-bottom:1px solid var(--line)}.pfl div:last-child{border-bottom:0}.pfl b{display:block;font-size:15px;margin-bottom:3px}.pfl span{font-size:13px;color:var(--muted)}';
+document.head.appendChild(css);
+var link=PROFILE?'<a class="btn g sm" style="margin-top:12px" href="'+PROFILE+'" target="_blank" rel="noopener">Открыть профиль на Playerok ↗</a>':'';
+var s=document.createElement('section');
+s.id='proof';
+s.innerHTML='<div class="wrap"><span class="eyebrow">Отзывы и профиль</span><h2>Меня можно <span class="grad">проверить</span></h2><p class="lead">Это мой профиль на Playerok. Рейтинг и отзывы там видны каждому, а все вопросы до покупки можно задать мне в Telegram.</p>'
++'<div class="pf"><div class="pfc"><img src="'+IMG+'" alt="Профиль Rezzx на Playerok" loading="lazy" decoding="async" onerror="this.remove()"><div class="pfs"><div><b>5.0</b><span>рейтинг</span></div><div><b>999</b><span>отзывов</span></div><div><b>2025</b><span>на Playerok с ноября</span></div></div><div class="cp">Профиль Rezzx на Playerok'+'</div>'+link+'</div>'
++'<div class="pfl"><div><b>Сначала вопросы, потом оплата</b><span>Напиши в Telegram и уточни всё до покупки. Никакой спешки.</span></div><div><b>Одна понятная цена</b><span>4 000 ₽ за весь курс. Без скрытых доплат и «апсейлов».</span></div><div><b>Без обещаний лёгких денег</b><span>Результат зависит от тебя. Курс даёт знания и пошаговый план.</span></div><div><b>Материалы после оплаты</b><span>Оплачиваешь, присылаешь чек, и я отправляю курс.</span></div></div></div></div>';
+var p=document.getElementById('program');
+if(p)p.parentNode.insertBefore(s,p);
+})();
