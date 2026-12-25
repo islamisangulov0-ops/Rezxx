@@ -68,3 +68,6 @@ function ds(){
 }
 ds();addEventListener('resize',ds);
 })();
+var fx=document.createElement('style');
+fx.textContent='.wrap{width:100%!important;max-width:1120px!important;margin-left:auto!important;margin-right:auto!important;padding-left:18px!important;padding-right:18px!important}.hd{display:flex!important;justify-content:space-between!important;align-items:center!important;width:100%!important}.lg{flex:none!important;white-space:nowrap}.hr{margin-left:auto!important;flex:none!important}.mnav{padding-left:18px!important;padding-right:18px!important}';
+document.head.appendChild(fx);
