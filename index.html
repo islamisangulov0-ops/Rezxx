@@ -575,3 +575,65 @@ draw2(this.getAttribute("data-f"));
 }
 }catch(e){}
 </script>
+<script>
+try{
+var CSS=".f3{max-width:1120px;margin:0 auto;padding:72px 20px}"
++".f3 .ey{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9aa0b8;margin-bottom:14px}"
++".f3 h2{font-size:clamp(28px,6vw,44px);line-height:1.1;margin:0 0 14px;color:#fff}"
++".f3 .sb{color:#9aa0b8;line-height:1.55;margin:0 0 24px}"
++".f3 .hl{border:1px solid rgba(255,255,255,.09);background:#0d0f20;border-radius:18px;padding:22px;margin-bottom:28px}"
++".f3 .hl b{display:block;color:#fff;font-size:18px;margin-bottom:8px}"
++".f3 .hl p{color:#9aa0b8;margin:0 0 14px;line-height:1.5}"
++".f3 .hl a{color:#fff;font-weight:600;text-decoration:none}"
++".f3 .it{border-top:1px solid rgba(255,255,255,.09)}"
++".f3 .it:last-child{border-bottom:1px solid rgba(255,255,255,.09)}"
++".f3 .q{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;background:none;border:0;color:#fff;font:inherit;font-size:18px;text-align:left;padding:22px 0;cursor:pointer;line-height:1.35}"
++".f3 .q i{flex:none;width:36px;height:36px;border:1px solid rgba(255,255,255,.25);border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:20px;color:#fff}"
++".f3 .a{display:none;color:#9aa0b8;line-height:1.6;padding:0 52px 22px 0}"
++".f3 .it.on .a{display:block}"
++".f3 .a a{color:#fff;font-weight:600}";
+var st=document.createElement("style");st.textContent=CSS;document.head.appendChild(st);
+
+var TG="https://t.me/Rezxx_x?text="+encodeURIComponent("Привет! Хочу купить курс по Playerok");
+var Q=[
+["Нужен ли опыт, чтобы начать?","Нет. Курс сделан для новичков и идёт с нуля: от регистрации на Playerok до первых сделок."],
+["Как я получу курс после оплаты?","После подтверждения оплаты я отправлю все материалы в Telegram, в том же чате, где мы договорились."],
+["Как можно оплатить курс?","1. Нажми «Купить» и напиши мне в Telegram (<a target=\"_blank\" rel=\"noopener\" href=\""+TG+"\">@Rezxx_x</a>).<br>2. Мы согласуем удобный способ оплаты, я пришлю реквизиты. Стоимость одна: 4 000 ₽.<br>3. Оплачиваешь и присылаешь чек.<br>4. Я проверяю оплату и отправляю материалы."],
+["Есть ли гарантия заработка?","Нет. Я не обещаю доход: результат зависит от твоих действий. Курс даёт знания и пошаговые инструкции."],
+["Это официальный сайт Playerok?","Нет. Это независимый сайт с курсом по работе на площадке Playerok."]
+];
+var h='';
+for(var i=0;i<Q.length;i++){
+h+='<div class="it"><button type="button" class="q"><span>'+Q[i][0]+'</span><i>+</i></button><div class="a">'+Q[i][1]+'</div></div>';
+}
+var s=document.createElement("section");
+s.className="f3";
+s.innerHTML='<div class="ey">Вопросы</div><h2>Что спрашивают перед покупкой</h2>'
++'<p class="sb">Не нашёл свой вопрос — напиши в Telegram.</p>'
++'<div class="hl"><b>Помогу в Telegram</b><p>Отвечу на вопросы по курсу и оплате.</p><a target="_blank" rel="noopener" href="'+TG+'">Написать @Rezxx_x →</a></div>'
++'<div class="fq">'+h+'</div>';
+
+var old=null,hs=document.querySelectorAll("h2");
+for(var k=0;k<hs.length;k++){
+if(hs[k].textContent.indexOf("Что спрашивают перед покупкой")>-1&&!hs[k].closest(".f3")){old=hs[k].closest("section");break}
+}
+if(old){
+if(old.id)s.id=old.id;
+old.parentNode.insertBefore(s,old);
+old.parentNode.removeChild(old);
+}else{
+var ft=document.querySelector("footer");
+if(ft&&ft.parentNode){ft.parentNode.insertBefore(s,ft)}else{document.body.appendChild(s)}
+}
+
+var bs=s.querySelectorAll(".q");
+for(var j=0;j<bs.length;j++){
+bs[j].onclick=function(){
+var it=this.parentNode,on=it.className.indexOf(" on")>-1;
+var all=s.querySelectorAll(".it");
+for(var m=0;m<all.length;m++){all[m].className="it";all[m].querySelector("i").textContent="+"}
+if(!on){it.className="it on";this.querySelector("i").textContent="×"}
+};
+}
+}catch(e){}
+  </script>
